@@ -1,0 +1,1669 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="data:," />
+<title>ONYX360 | BUILD TO GO BEYOND</title>
+<!-- First paint, all together: background, both video posters and the
+     book cover load first at high priority, then the two videos, so
+     nothing appears empty or pops in late. -->
+<link rel="preload" as="image" href="assets/6ec06fa494.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/e506dd64d7.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/ec3b772335.jpg" fetchpriority="high">
+<link rel="preload" as="video" href="assets/12d15bd0c2.mp4" type="video/mp4">
+<link rel="preload" as="video" href="assets/7cca856735.mp4" type="video/mp4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050505; --panel:#0d0d0f; --line:#2a2a2e;
+    --red:#C4A46B; --red-bright:#D9BC82; --red-soft:rgba(196,164,107,.16);
+    --text:#ffffff; --muted:#c9c9ce; --dim:#9a9aa2;
+    --header-h:68px;
+    /* ONE main-button size for the whole page: hero, trust and
+       proof-continue all read these, so they can never drift
+       apart (small up top, big down below) again. Values are the
+       trust button's, which was the correct one. */
+    --main-cta-font:clamp(19px,2.6vw,24px);
+    --main-cta-padding:17px 56px;
+    --main-cta-min-height:60px;
+    --main-cta-radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
+  body{
+    font-family:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    min-height:100svh; overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  html[lang="en"] body{font-family:"Heebo",system-ui,sans-serif}
+  button{font:inherit;cursor:pointer;min-height:36px}
+  button,.choice-card,.goal-card{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  img,video{display:block;max-width:100%}
+
+  /* ---------- Sticky header ---------- */
+  .site-header{
+    position:sticky; top:0; z-index:50;
+    height:var(--header-h);
+    background:rgba(5,5,5,.92);
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  }
+  .site-header::after{
+    content:""; position:absolute; inset-inline:0; bottom:0; height:2px;
+    background:linear-gradient(90deg,transparent,var(--red) 18%,var(--red-bright) 50%,var(--red) 82%,transparent);
+  }
+  .header-inner{
+    max-width:1240px; margin:0 auto; height:100%;
+    padding:0 clamp(14px,3vw,32px);
+    display:flex; align-items:center; gap:14px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;min-width:0;flex:1 1 auto}
+  .brand-mark{
+    flex:0 0 auto; width:40px;height:40px;border-radius:10px;
+    background:linear-gradient(145deg,#1a0505,#000);
+    border:1px solid rgba(217,188,130,.55);
+    display:grid;place-items:center;
+    box-shadow:0 0 18px rgba(196,164,107,.35), inset 0 0 12px rgba(196,164,107,.25);
+  }
+  .brand-mark svg{width:24px;height:24px}
+  .brand-text{min-width:0;line-height:1.15;display:block;overflow:hidden}
+  .brand-name{
+    display:block;
+    font-weight:900; font-size:clamp(16px,2.2vw,20px); letter-spacing:.1px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .brand-name .accent{color:var(--red-bright)}
+  .brand-sub{display:block;font-size:12.5px;color:var(--dim);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .header-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+
+  /* Language switch: plain text — "עברית" / "אנגלית" — with no
+     white circle or filled background. The selected language is
+     marked only by a white frame (outline) around its word. */
+  .lang-toggle{
+    display:flex; align-items:center; gap:6px; padding:0;
+    background:transparent; border:0;
+  }
+  .lang-toggle button{
+    border:1.5px solid transparent; background:transparent; color:var(--muted);
+    padding:6px 11px; border-radius:7px; font-size:14px; font-weight:700;
+    min-height:34px; line-height:1;
+    transition:border-color .18s,color .18s;
+  }
+  .lang-toggle button:hover{color:#fff}
+  .lang-toggle button[aria-pressed="true"]{background:transparent;color:#fff;border-color:#fff}
+  .lang-toggle button:focus-visible,.cta:focus-visible{outline:2px solid var(--red-bright);outline-offset:2px}
+
+  .cta{
+    border:0; border-radius:10px;
+    background:linear-gradient(180deg,#C4A46B,var(--red) 55%,#8C7440);
+    color:#fff; font-weight:900; font-size:16px;
+    padding:11px 22px; white-space:nowrap;
+    box-shadow:0 6px 24px rgba(196,164,107,.45), inset 0 1px 0 rgba(255,255,255,.28);
+    transition:transform .15s, box-shadow .15s, filter .15s;
+  }
+  .cta:hover{filter:brightness(1.1);box-shadow:0 8px 30px rgba(196,164,107,.6), inset 0 1px 0 rgba(255,255,255,.28)}
+  .cta:active{transform:translateY(1px)}
+  /* Every main button on the page — hero, trust section, proof
+     continue — same font size, same height, same look, always. */
+  button.cta.hero-cta,button.cta.trust-cta,button.cta.proof-cta{
+    font-size:var(--main-cta-font);
+    padding:var(--main-cta-padding);
+    min-height:var(--main-cta-min-height);
+    border-radius:var(--main-cta-radius);
+    line-height:1.25; white-space:normal; text-align:center;
+  }
+
+  /* ---------- Above the fold ---------- */
+  .hero{
+    position:relative; overflow:hidden; isolation:isolate;
+    /* Full screen height (100%): the mockups stay large and clear,
+       as in the first version — never shrunk to fit a shorter hero.
+       On a very low screen the hero keeps a readable minimum height
+       and the page scrolls a little instead of squeezing them. */
+    height:calc(100svh - var(--header-h));
+    min-height:620px;
+    display:flex; flex-direction:column; align-items:center;
+    padding:clamp(20px,4svh,44px) 16px clamp(16px,3svh,36px);
+  }
+  .screen[hidden]{display:none !important}
+  .hero-cta{
+    position:relative; z-index:3; flex:0 0 auto; margin-top:clamp(16px,2.6svh,26px);
+    /* size: the shared main-button rule above */
+  }
+  .hero-bg{
+    position:absolute; inset:-40px; z-index:-3;
+    /* Pre-blurred, brighter and richer colours baked into the file
+       itself, so the background paints instantly — a CSS blur over
+       the whole hero was delaying first paint, mainly on mobile. */
+    background:url("assets/6ec06fa494.jpg") center 32%/cover no-repeat;
+  }
+  .hero::before{ /* light veil + red glow washing over the devices */
+    content:""; position:absolute; inset:0; z-index:-2;
+    background:
+      radial-gradient(ellipse 76% 52% at 50% 66%, rgba(217,188,130,.34), transparent 70%),
+      radial-gradient(ellipse 52% 34% at 50% 6%, rgba(217,188,130,.2), transparent 72%),
+      /* Accessibility: a stronger dark gradient at the top, behind
+         the title and checklist, fading out before the devices so
+         they and the overall brightness stay untouched. */
+      linear-gradient(180deg, rgba(0,0,0,.74) 0%, rgba(0,0,0,.52) 16%, rgba(0,0,0,.14) 34%, rgba(0,0,0,.3) 68%, #050505 100%);
+  }
+  .hero::after{ /* neon line echoing the gym */
+    content:""; position:absolute; z-index:-1; left:6%; right:6%; top:5px; height:2px;
+    background:linear-gradient(90deg,transparent,rgba(217,188,130,.75),transparent);
+    box-shadow:0 0 16px rgba(217,188,130,.8);
+    opacity:.55;
+  }
+
+  .hero-copy{text-align:center;max-width:min(1180px,100%);position:relative;z-index:3;flex:0 0 auto}
+  /* Soft dark scrim hugging just the text block (title + checklist),
+     so the white lettering keeps strong contrast wherever the bright
+     gym background falls behind it. It fades to nothing at its edges
+     and never reaches the devices below. */
+  .hero-copy::before{
+    content:""; position:absolute; z-index:-1; pointer-events:none;
+    inset:-30px -70px -24px;
+    background:radial-gradient(ellipse 74% 118% at 50% 46%, rgba(0,0,0,.66), rgba(0,0,0,.42) 56%, transparent 80%);
+  }
+  h1{
+    margin:0; font-weight:900; line-height:1.05; white-space:nowrap;
+    /* One line only: the size follows both the width and the height,
+       so it never wraps. */
+    font-size:clamp(26px,min(6.4vw,8svh),68px); letter-spacing:-.5px;
+    /* Layered shadow: a tight dark edge for letterform clarity,
+       plus the wide soft halo. */
+    text-shadow:0 2px 10px rgba(0,0,0,.92),0 4px 34px rgba(0,0,0,.85);
+  }
+  html[lang="en"] h1{
+    font-family:"Oswald","Heebo",sans-serif;text-transform:uppercase;letter-spacing:.5px;line-height:1.05;
+    font-size:clamp(19px,min(5vw,8svh),62px);
+  }
+  h1 .accent{
+    color:var(--red-bright);
+    text-shadow:0 0 26px rgba(196,164,107,.75),0 4px 30px rgba(0,0,0,.85);
+  }
+  /* One checklist line under the title: red ✓ before each item,
+     all three items on the same line at the same white font size
+     the line had before. Never wraps. */
+  .hero-sub{
+    margin:clamp(10px,1.6svh,16px) auto 0; max-width:100%;
+    font-size:clamp(16px,min(2.2vw,2.8svh),20px); line-height:1.45; color:#fff; font-weight:600;
+    text-shadow:0 1px 6px rgba(0,0,0,.95),0 2px 16px rgba(0,0,0,.9);
+    white-space:nowrap;
+  }
+  .hero-sub .check-item{white-space:nowrap}
+  .hero-sub .check-item + .check-item{margin-inline-start:clamp(14px,2vw,24px)}
+  .hero-sub .check{
+    color:var(--red-bright); font-weight:900;
+    margin-inline-end:7px;
+    text-shadow:0 0 14px rgba(196,164,107,.75),0 2px 12px rgba(0,0,0,.9);
+  }
+
+  /* ---------- Device stage ---------- */
+  .stage{
+    position:relative; z-index:2; flex:1 1 auto; width:100%; max-width:1180px;
+    margin-top:clamp(18px,3svh,32px);
+    min-height:0;
+    /* Booklet, phone and laptop side by side with a clear gap
+       between them — spaced apart, never touching or overlapping.
+       Their bottoms sit on the same floor line. The mockups size
+       themselves from the stage (cqh/cqw) and fill the
+       full-height hero. */
+    container-type:size;
+    display:flex; justify-content:center; align-items:flex-end;
+    gap:clamp(24px,2.8vw,42px);
+  }
+  /* No stage/platform under the mockups — just a soft wash of gym
+     light behind them, so the background light falls on the book,
+     phone and laptop and lifts them off the backdrop. */
+  .stage::before{
+    content:""; position:absolute; z-index:-1;
+    left:50%; top:52%; width:min(1120px,104%); height:108%;
+    transform:translate(-50%,-50%);
+    background:
+      radial-gradient(ellipse 62% 58% at 50% 46%, rgba(217,188,130,.3), transparent 78%),
+      radial-gradient(ellipse 34% 40% at 50% 30%, rgba(247,236,212,.16), transparent 80%);
+    pointer-events:none;
+  }
+  .device{position:relative;flex:0 0 auto;display:flex;align-items:flex-end}
+
+  /* Laptop — lid with the training plan on screen, keyboard base below */
+  .laptop-wrap{z-index:2; perspective:1200px}
+  .laptop{
+    position:relative; width:min(98cqh,41.65cqw);
+    transform:rotateY(-6deg);
+    filter:drop-shadow(24px 34px 40px rgba(0,0,0,.8)) drop-shadow(0 0 34px rgba(217,188,130,.3));
+  }
+  html[dir="ltr"] .laptop{transform:rotateY(6deg)}
+  .laptop-lid{
+    position:relative; aspect-ratio:16/10.8;
+    border-radius:16px 16px 6px 6px; padding:11px 11px 15px;
+    background:linear-gradient(150deg,#2c2c30,#0a0a0c 60%);
+    border:1px solid rgba(255,255,255,.24);
+    box-shadow:inset 0 0 0 1px #000;
+  }
+  .laptop-lid::before{ /* camera */
+    content:""; position:absolute; top:4px; left:50%; transform:translateX(-50%);
+    width:5px; height:5px; border-radius:50%;
+    background:#1c2a33; box-shadow:0 0 0 1px rgba(255,255,255,.18);
+  }
+  .laptop-screen{
+    position:relative; height:100%; border-radius:8px; overflow:hidden;
+    background:#070708; display:flex;
+  }
+  .laptop-screen>video{flex:0 0 auto;width:44%;height:100%;object-fit:cover;object-position:center 18%}
+  .laptop-ui{
+    flex:1 1 auto; min-width:0;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:clamp(10px,1.8svh,16px) 16px;
+  }
+  .laptop-ui .ui-title{font-weight:900;font-size:clamp(15px,2.5svh,20px);line-height:1.2}
+  .laptop-ui .ui-title .accent{color:var(--red-bright)}
+  .ui-row{
+    display:flex;align-items:center;gap:9px;margin-top:clamp(10px,1.9svh,17px);
+    font-size:clamp(11.5px,1.8svh,13.5px);font-weight:700;color:#e8e8ec;
+  }
+  .ui-row .num{
+    flex:0 0 auto;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;
+    background:var(--red-soft);border:1px solid rgba(217,188,130,.5);color:#E8CF9E;
+    font-size:11.5px;font-weight:900;
+  }
+  .ui-row .bar{flex:1;height:5px;border-radius:99px;background:#26262b;overflow:hidden}
+  .ui-row .bar i{display:block;height:100%;background:linear-gradient(90deg,#8C7440,var(--red-bright));border-radius:99px}
+  .laptop-base{ /* keyboard deck, wider than the lid, trapezoid in perspective */
+    position:relative; width:107%; margin-inline-start:-3.5%; margin-top:-1px;
+    height:clamp(40px,7.5svh,58px);
+    background:linear-gradient(180deg,#3d3d44 0%,#232328 34%,#141417 72%,#08080a 100%);
+    clip-path:polygon(3.2% 0,96.8% 0,100% 78%,98.6% 100%,1.4% 100%,0 78%);
+  }
+  .laptop-base::before{ /* hinge */
+    content:""; position:absolute; top:0; inset-inline:7%; height:5px;
+    background:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);
+    box-shadow:0 1px 0 rgba(217,188,130,.35);
+  }
+  .laptop-keys{
+    position:absolute; top:14%; inset-inline:15%; height:46%;
+    background-color:#0c0c0f;
+    background-image:
+      repeating-linear-gradient(90deg,transparent 0 19px,rgba(255,255,255,.16) 19px 20px),
+      repeating-linear-gradient(180deg,transparent 0 8px,rgba(255,255,255,.16) 8px 9px);
+    border:1px solid rgba(255,255,255,.15); border-radius:4px;
+    clip-path:polygon(1.5% 0,98.5% 0,100% 100%,0 100%);
+  }
+  .laptop-trackpad{
+    position:absolute; bottom:9%; left:50%; transform:translateX(-50%);
+    width:25%; height:27%; border-radius:5px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.24);
+  }
+
+  /* Phone — the living one */
+  .phone-wrap{z-index:4}
+  .phone{
+    position:relative; height:100%; height:min(100cqh,42.5cqw);
+    aspect-ratio:9/19.2; border-radius:38px; padding:9px;
+    background:linear-gradient(160deg,#333338,#08080a 55%);
+    border:1px solid rgba(255,255,255,.3);
+    box-shadow:0 38px 60px rgba(0,0,0,.85), 0 0 58px rgba(217,188,130,.45), inset 0 0 0 2px #000;
+  }
+  .phone::before,.phone::after{ /* side buttons */
+    content:"";position:absolute;background:#3a3a40;border-radius:3px;
+  }
+  .phone::before{inset-inline-start:-3px;top:118px;width:3px;height:58px}
+  .phone::after{inset-inline-end:-3px;top:132px;width:3px;height:86px}
+  .phone-screen{
+    position:relative;height:100%;border-radius:30px;overflow:hidden;background:#000;
+  }
+  .phone-screen video{width:100%;height:100%;object-fit:cover}
+  .phone-notch{
+    position:absolute;z-index:5;top:8px;left:50%;transform:translateX(-50%);
+    width:38%;max-width:82px;height:clamp(14px,2.6svh,22px);border-radius:99px;background:#000;
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .phone-ui{
+    position:absolute;z-index:4;inset-inline:0;bottom:0;padding:clamp(20px,4svh,34px) 13px clamp(10px,1.8svh,14px);
+    background:linear-gradient(180deg,transparent,rgba(0,0,0,.82));
+    pointer-events:none;
+  }
+  .phone-ui .live{
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(0,0,0,.55);border:1px solid rgba(217,188,130,.65);
+    color:#fff;font-size:11px;font-weight:900;letter-spacing:.5px;
+    padding:3px 9px;border-radius:999px;
+  }
+  .phone-ui .live i{width:7px;height:7px;border-radius:50%;background:var(--red-bright);box-shadow:0 0 9px var(--red-bright);animation:pulse 1.5s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .phone-ui .p-title{margin-top:7px;font-weight:900;font-size:clamp(13.5px,2.2svh,17px);line-height:1.2;text-shadow:0 2px 10px #000}
+  .phone-ui .p-sub{font-size:clamp(10.5px,1.6svh,12px);color:#d8d8de;font-weight:600;margin-top:2px}
+  .phone-progress{height:4px;border-radius:99px;background:rgba(255,255,255,.28);margin-top:11px;overflow:hidden}
+  .phone-progress i{display:block;height:100%;width:0;background:var(--red-bright);border-radius:99px}
+  /* No play button, ever: the video autoplays muted on a loop. */
+
+
+  /* ---------- Quiz screens ---------- */
+  .quiz{
+    position:relative; overflow:hidden; isolation:isolate;
+    min-height:calc(100svh - var(--header-h));
+    padding:clamp(18px,3.5vh,36px) 16px clamp(36px,6vh,60px);
+    padding-inline-start:clamp(58px,8vw,96px);
+  }
+  .quiz-bg{
+    position:absolute; inset:-40px; z-index:-3;
+    background:url("assets/f0614d604e.jpg") center 32%/cover no-repeat;
+  }
+  .quiz::before{
+    content:""; position:absolute; inset:0; z-index:-2;
+    background:
+      radial-gradient(ellipse 70% 46% at 50% 72%, rgba(196,164,107,.32), transparent 68%),
+      radial-gradient(ellipse 46% 30% at 50% 6%, rgba(196,164,107,.15), transparent 70%),
+      linear-gradient(180deg, rgba(0,0,0,.74) 0%, rgba(0,0,0,.42) 36%, rgba(0,0,0,.6) 70%, #050505 100%);
+  }
+  .quiz-inner{max-width:1060px;margin:0 auto;position:relative;z-index:2}
+  .quiz-top{display:flex;align-items:center;gap:16px;margin-bottom:clamp(16px,3vh,28px)}
+  .back-btn{
+    flex:0 0 auto; display:inline-flex; align-items:center; gap:7px;
+    background:rgba(16,16,18,.78); color:#fff; border:1px solid rgba(255,255,255,.3);
+    border-radius:999px; padding:8px 18px 8px 14px; font-weight:800; font-size:14.5px; min-height:44px;
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+    transition:border-color .18s, background .18s;
+  }
+  html[dir="ltr"] .back-btn{padding:8px 14px 8px 18px}
+  .back-btn:hover{border-color:var(--red-bright);background:rgba(40,4,2,.85)}
+  .back-btn svg{width:17px;height:17px;flex:0 0 auto}
+  html[dir="ltr"] .back-btn svg{transform:scaleX(-1)}
+  .back-btn:focus-visible,.choice-card:focus-within,.goal-card:focus-within{outline:2px solid var(--red-bright);outline-offset:3px}
+  .progress-rail{
+    position:fixed; z-index:40; inset-inline-start:22px; top:50%; transform:translateY(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:14px;
+    pointer-events:none;
+  }
+  .progress-rail[hidden]{display:none}
+  .rail-percent{
+    font-size:17px; font-weight:900; color:#fff; direction:ltr;
+    text-shadow:0 0 14px rgba(196,164,107,.8),0 2px 10px #000;
+  }
+  .rail-track{
+    position:relative; width:4px; height:min(46vh,420px); border-radius:99px;
+    background:rgba(255,255,255,.16);
+  }
+  .rail-fill{
+    position:absolute; top:0; inset-inline:0; height:var(--pct,25%); border-radius:99px;
+    background:linear-gradient(180deg,#D9BC82,#C4A46B);
+    box-shadow:0 0 14px rgba(196,164,107,.85);
+    transition:height .55s ease;
+  }
+  .rail-step{
+    position:absolute; inset-inline-start:50%; transform:translateY(-50%);
+    margin-inline-start:-8px;
+    display:flex; align-items:center; gap:9px;
+  }
+  .rail-dot{
+    flex:0 0 auto; width:13px; height:13px; border-radius:50%;
+    background:#1a1a1e; border:2px solid rgba(255,255,255,.4);
+    transition:background .3s,border-color .3s,box-shadow .3s;
+  }
+  .rail-num{
+    font-size:13px; font-weight:900; letter-spacing:.5px; color:rgba(255,255,255,.45);
+    direction:ltr; text-shadow:0 2px 8px #000; transition:color .3s,text-shadow .3s;
+  }
+  .rail-step.done .rail-dot{background:var(--red);border-color:var(--red-bright);box-shadow:0 0 12px rgba(196,164,107,.9)}
+  .rail-step.done .rail-num{color:var(--red-bright);text-shadow:0 0 12px rgba(196,164,107,.75),0 2px 8px #000}
+  .rail-step.current .rail-dot{width:16px;height:16px;background:var(--red-bright);box-shadow:0 0 18px rgba(217,188,130,1)}
+  .rail-step.current .rail-num{color:#fff}
+  .quiz-title{
+    margin:0 0 clamp(20px,3.5vh,34px); text-align:center;
+    font-size:clamp(32px,5.6vw,54px); font-weight:900; line-height:1.12; letter-spacing:-.4px; text-wrap:balance;
+    text-shadow:0 4px 30px rgba(0,0,0,.85);
+  }
+  html[lang="en"] .quiz-title{font-family:"Oswald","Heebo",sans-serif;text-transform:uppercase;letter-spacing:.4px}
+  .quiz-title .accent{color:var(--red-bright);text-shadow:0 0 24px rgba(196,164,107,.7),0 4px 26px rgba(0,0,0,.85)}
+  .quiz-title:focus{outline:none}
+
+  .choice-grid{display:grid;gap:clamp(14px,2.6vw,26px)}
+  .choice-grid.gender{grid-template-columns:1fr 1fr;max-width:760px;margin:0 auto}
+  .choice-grid.age{grid-template-columns:repeat(4,1fr)}
+  .choice-card{
+    position:relative; display:block; cursor:pointer; border-radius:20px; overflow:hidden;
+    background:#0b0b0d; border:2px solid rgba(255,255,255,.16);
+    box-shadow:0 26px 50px rgba(0,0,0,.75);
+    transition:border-color .18s, box-shadow .18s, transform .18s;
+  }
+  .choice-card:hover{border-color:rgba(217,188,130,.75)}
+  .choice-card input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .choice-card img{width:100%;aspect-ratio:4/4.7;object-fit:cover;object-position:center 12%}
+  .choice-grid.age .choice-card img{aspect-ratio:4/4.9}
+  .choice-bar{
+    display:flex; align-items:center; justify-content:center; gap:11px;
+    padding:15px 12px; background:linear-gradient(180deg,#17171a,#0a0a0c);
+    border-top:1px solid rgba(255,255,255,.12);
+    font-size:clamp(19px,2.6vw,25px); font-weight:900; line-height:1.1;
+  }
+  .choice-grid.age .choice-bar{font-size:clamp(18px,2.2vw,23px);padding:14px 8px}
+  .age-num{direction:ltr;unicode-bidi:isolate}
+  .radio-dot{
+    flex:0 0 auto; width:26px; height:26px; border-radius:50%;
+    border:2.5px solid rgba(255,255,255,.65); display:grid; place-items:center;
+    transition:border-color .18s, background .18s, box-shadow .18s;
+  }
+  .radio-dot::after{content:"";width:12px;height:12px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .18s}
+  .choice-card:has(input:checked),.goal-card:has(input:checked){
+    border-color:var(--red-bright);
+    box-shadow:0 26px 54px rgba(0,0,0,.8), 0 0 34px rgba(196,164,107,.5);
+  }
+  .choice-card:has(input:checked) .radio-dot,.goal-card:has(input:checked) .radio-dot{
+    border-color:var(--red-bright); background:var(--red); box-shadow:0 0 14px rgba(196,164,107,.75);
+  }
+  .choice-card:has(input:checked) .radio-dot::after,.goal-card:has(input:checked) .radio-dot::after{transform:scale(1)}
+
+  /* Social proof */
+  .proof{text-align:center;padding-top:clamp(10px,4vh,44px)}
+  .proof-title{
+    margin:0 auto; max-width:860px;
+    font-size:clamp(38px,6.6vw,68px); font-weight:900; line-height:1.14; letter-spacing:-.4px; text-wrap:balance;
+    color:var(--red-bright);
+    text-shadow:0 0 34px rgba(196,164,107,.55),0 4px 30px rgba(0,0,0,.9);
+  }
+  html[lang="en"] .proof-title{font-family:"Oswald","Heebo",sans-serif;text-transform:uppercase;letter-spacing:.4px}
+  .proof-title:focus{outline:none}
+  .proof-sub{
+    margin:20px auto 0; max-width:640px;
+    font-size:clamp(18px,2.8vw,24px); font-weight:700; line-height:1.5; color:#f2f2f5;
+    text-shadow:0 2px 16px rgba(0,0,0,.9);
+  }
+  .proof-sub b{color:#fff;white-space:nowrap}
+  .proof-cta{margin-top:clamp(28px,5vh,44px)} /* size: shared main-button rule */
+
+  /* Goal */
+  .goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.6vw,26px);max-width:860px;margin:0 auto}
+  .goal-card{
+    position:relative; display:flex; flex-direction:column; align-items:center; gap:16px;
+    cursor:pointer; text-align:center;
+    padding:clamp(30px,5vh,48px) 22px clamp(26px,4vh,38px);
+    border-radius:22px; background:linear-gradient(180deg,rgba(24,24,28,.92),rgba(9,9,11,.94));
+    border:2px solid rgba(255,255,255,.16);
+    box-shadow:0 26px 50px rgba(0,0,0,.75);
+    transition:border-color .18s, box-shadow .18s;
+  }
+  .goal-card:hover{border-color:rgba(217,188,130,.75)}
+  .goal-card input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .goal-icon{
+    width:84px;height:84px;border-radius:50%;display:grid;place-items:center;
+    background:var(--red-soft);border:1.5px solid rgba(217,188,130,.6);
+    box-shadow:0 0 26px rgba(196,164,107,.35), inset 0 0 18px rgba(196,164,107,.22);
+  }
+  .goal-icon svg{width:44px;height:44px}
+  .goal-name{font-size:clamp(23px,3.4vw,32px);font-weight:900;line-height:1.22}
+  .goal-card .radio-dot{width:28px;height:28px}
+
+  /* ---------- Trust section (below the hero, same home screen) ----------
+     For the undecided who scroll instead of tapping: meet the coach,
+     big numbers, certificates, then the same start button again.
+     Same black + red gym atmosphere as the hero. */
+  .scroll-cue{
+    position:absolute; z-index:6; bottom:16px; inset-inline-end:20px;
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(10,10,12,.72); color:#fff;
+    border:1px solid rgba(255,255,255,.3); border-radius:999px;
+    padding:9px 17px; font-size:14.5px; font-weight:800; min-height:42px;
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    transition:border-color .18s, background .18s;
+  }
+  .scroll-cue:hover{border-color:var(--red-bright);background:rgba(40,4,2,.85)}
+  .scroll-cue:focus-visible{outline:2px solid var(--red-bright);outline-offset:2px}
+  .scroll-cue svg{width:16px;height:16px;animation:cueBob 1.8s ease-in-out infinite}
+  @keyframes cueBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+
+  .trust{
+    position:relative; overflow:hidden; isolation:isolate;
+    padding:clamp(56px,9vh,96px) 16px clamp(64px,10vh,110px);
+    background:
+      radial-gradient(ellipse 62% 42% at 50% 0%, rgba(196,164,107,.22), transparent 70%),
+      radial-gradient(ellipse 50% 38% at 50% 100%, rgba(196,164,107,.16), transparent 72%),
+      linear-gradient(180deg, rgba(5,5,5,.9), rgba(5,5,5,.94) 55%, #050505),
+      url("assets/f0614d604e.jpg") center 30%/cover no-repeat,
+      #050505;
+  }
+  .trust::before{ /* neon line where the hero hands over */
+    content:""; position:absolute; top:0; left:6%; right:6%; height:2px;
+    background:linear-gradient(90deg,transparent,rgba(217,188,130,.75),transparent);
+    box-shadow:0 0 16px rgba(217,188,130,.8); opacity:.6;
+  }
+  .trust-inner{max-width:1120px;margin:0 auto;position:relative;z-index:2}
+  .trust-top{
+    display:grid; grid-template-columns:minmax(300px,420px) 1fr;
+    gap:clamp(34px,5vw,68px); align-items:center;
+  }
+  .trust-photo-wrap{position:relative}
+  .trust-photo-wrap::before{ /* offset red frame behind the photo */
+    content:""; position:absolute; inset:0; border-radius:24px;
+    border:1.5px solid rgba(217,188,130,.55);
+    transform:translate(16px,16px);
+  }
+  html[dir="ltr"] .trust-photo-wrap::before{transform:translate(-16px,16px)}
+  .trust-photo{
+    position:relative; border-radius:24px; overflow:hidden;
+    aspect-ratio:4/5;
+    border:1px solid rgba(255,255,255,.22);
+    box-shadow:0 34px 64px rgba(0,0,0,.82), 0 0 44px rgba(217,188,130,.28);
+  }
+  .trust-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+  .trust-photo::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg,transparent 58%,rgba(0,0,0,.82));
+  }
+  .trust-badge{
+    position:absolute; z-index:2; bottom:16px; inset-inline-start:16px;
+    background:rgba(5,5,5,.72); border:1px solid rgba(217,188,130,.65);
+    color:#fff; font-size:15px; font-weight:800;
+    padding:7px 15px; border-radius:999px;
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  }
+  .trust-title{
+    margin:0; font-size:clamp(40px,6vw,64px); font-weight:900;
+    line-height:1.08; letter-spacing:-.5px;
+    text-shadow:0 4px 30px rgba(0,0,0,.85);
+  }
+  html[lang="en"] .trust-title{font-family:"Oswald","Heebo",sans-serif;text-transform:uppercase;letter-spacing:.4px}
+  .trust-title .accent{color:var(--red-bright);text-shadow:0 0 26px rgba(196,164,107,.65),0 4px 26px rgba(0,0,0,.85)}
+  .trust-intro{
+    margin:20px 0 0; max-width:580px;
+    font-size:clamp(18px,2.2vw,22px); line-height:1.65; font-weight:600; color:#f0f0f4;
+  }
+  .trust-intro-2{
+    margin:14px 0 0; max-width:580px;
+    font-size:clamp(16.5px,2vw,19px); line-height:1.65; color:var(--muted);
+  }
+  .trust-stats{
+    display:grid; grid-template-columns:repeat(3,1fr);
+    margin-top:clamp(30px,4.5vh,44px);
+    border-top:1px solid rgba(255,255,255,.16);
+    border-bottom:1px solid rgba(255,255,255,.16);
+    padding:clamp(20px,3vh,28px) 0;
+  }
+  .trust-stat{padding-inline:clamp(10px,2vw,26px)}
+  .trust-stat:first-child{padding-inline-start:0}
+  .trust-stat + .trust-stat{border-inline-start:1px solid rgba(255,255,255,.14)}
+  .trust-num{
+    font-family:"Oswald","Heebo",sans-serif; font-weight:700;
+    font-size:clamp(40px,5.4vw,60px); line-height:1; color:#fff;
+    text-shadow:0 0 24px rgba(196,164,107,.45),0 3px 18px rgba(0,0,0,.85);
+  }
+  .trust-num .plus{color:var(--red-bright)}
+  .trust-stat-label{margin-top:8px;font-size:16.5px;font-weight:700;color:var(--muted);line-height:1.35}
+
+  .certs-title{
+    margin:clamp(52px,8vh,78px) 0 0; text-align:center;
+    font-size:clamp(30px,4.4vw,44px); font-weight:900; line-height:1.12; letter-spacing:-.4px;
+    text-shadow:0 4px 28px rgba(0,0,0,.85);
+  }
+  html[lang="en"] .certs-title{font-family:"Oswald","Heebo",sans-serif;text-transform:uppercase;letter-spacing:.4px}
+  .certs-title .accent{color:var(--red-bright);text-shadow:0 0 22px rgba(196,164,107,.6),0 4px 24px rgba(0,0,0,.85)}
+  .certs-rule{
+    display:block; width:56px; height:4px; border-radius:99px; margin:16px auto 0;
+    background:var(--red-bright); box-shadow:0 0 14px rgba(217,188,130,.8);
+  }
+  .cert-grid{
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:clamp(14px,2.4vw,24px); margin-top:clamp(28px,4.5vh,42px);
+  }
+  /* Framed like a certificate on the wall — the real certificate
+     photos will replace these frames when they arrive. */
+  .cert-card{
+    position:relative; text-align:center;
+    padding:36px 24px 32px; border-radius:18px;
+    background:linear-gradient(180deg,rgba(26,26,30,.94),rgba(9,9,11,.97));
+    border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 26px 50px rgba(0,0,0,.72);
+    transition:border-color .18s, box-shadow .18s;
+  }
+  .cert-card:hover{border-color:rgba(217,188,130,.7);box-shadow:0 26px 54px rgba(0,0,0,.78),0 0 30px rgba(196,164,107,.35)}
+  .cert-card::before{ /* inner certificate frame */
+    content:""; position:absolute; inset:10px; border-radius:12px; pointer-events:none;
+    border:1px solid rgba(217,188,130,.38);
+  }
+  .cert-seal{
+    width:68px; height:68px; margin:0 auto; border-radius:50%;
+    display:grid; place-items:center;
+    background:var(--red-soft); border:1.5px solid rgba(217,188,130,.65);
+    box-shadow:0 0 26px rgba(196,164,107,.35), inset 0 0 18px rgba(196,164,107,.22);
+  }
+  .cert-seal svg{width:34px;height:34px}
+  .cert-name{margin-top:18px;font-size:clamp(19px,2.2vw,22px);font-weight:900;line-height:1.3}
+  .cert-sub{margin-top:8px;font-size:15.5px;font-weight:600;color:var(--muted);line-height:1.45}
+  .trust-cta-wrap{text-align:center;margin-top:clamp(40px,6vh,56px)}
+  /* Size: the shared main-button rule near .cta — this button's
+     size is the one all the others now match. */
+  @media (max-width:720px){
+    .scroll-cue{display:none} /* on mobile the section follows right below */
+    .trust{padding:46px 15px 58px} /* 15px inner margins, like the rest */
+    .trust-top{grid-template-columns:1fr;gap:30px}
+    /* Mobile only: intro first, photo after */
+    .trust-copy{order:1}
+    .trust-photo-wrap{order:2}
+    .trust-photo{aspect-ratio:4/4.1}
+    .trust-photo-wrap::before{transform:translate(10px,10px)}
+    html[dir="ltr"] .trust-photo-wrap::before{transform:translate(-10px,10px)}
+    .trust-title{font-size:clamp(36px,10.5vw,44px)}
+    html[lang="en"] .trust-title{font-size:clamp(32px,9.5vw,42px)}
+    .trust-intro{font-size:18px;margin-top:16px}
+    .trust-intro-2{font-size:16.5px}
+    .trust-stats{margin-top:30px;padding:20px 0}
+    .trust-stat{padding-inline:9px}
+    .trust-num{font-size:clamp(29px,8.6vw,40px)}
+    .trust-stat-label{font-size:14.5px;margin-top:6px}
+    .certs-title{font-size:clamp(28px,8.4vw,36px);margin-top:48px}
+    html[lang="en"] .certs-title{font-size:clamp(25px,7.6vw,34px)}
+    .cert-grid{grid-template-columns:1fr;gap:14px;margin-top:26px}
+    .cert-card{padding:30px 22px 28px}
+    .trust .trust-cta{width:min(100%,430px)}
+  }
+  @media (orientation:landscape) and (max-height:520px){
+    .scroll-cue{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .scroll-cue svg{animation:none}
+    .cert-card,.scroll-cue{transition:none}
+  }
+
+  /* ---------- Low screens (laptops) ---------- */
+  @media (max-height:720px) and (min-width:721px){
+    .ui-row .num{width:21px;height:21px;font-size:10.5px}
+    .phone{border-radius:30px;padding:7px}
+    .phone-screen{border-radius:24px}
+    .laptop-lid{border-radius:13px 13px 5px 5px;padding:8px 8px 11px}
+    .laptop-screen{border-radius:6px}
+    .laptop-base{height:clamp(34px,6.5svh,46px)}
+  }
+  /* Very low screens: the hero's min-height keeps the mockups large
+     and the page scrolls a little — nothing is squeezed smaller. */
+
+  /* ---------- Mobile ---------- */
+  /* Phone layout, tuned screen by screen: sticky header with finger-size
+     buttons, one-line title, laptop and phone, big CTA below them,
+     phone (playing video) side by side at the same height with the
+     phone in front, PDF book centered below them — nothing clipped
+     at the edges, no sideways scroll. Every quiz screen fills the
+     phone height instead of huddling at the top, with the vertical
+     progress rail clear of the cards. */
+  @media (max-width:720px){
+    :root{
+      --header-h:62px;
+      /* Mobile main-button size — one switch for hero, trust and
+         proof together; font never below 18px. */
+      --main-cta-font:clamp(18px,5.2vw,21px);
+      --main-cta-padding:15px 14px;
+    }
+    .header-inner{
+      gap:8px;
+      padding-left:max(15px,env(safe-area-inset-left,0px));
+      padding-right:max(15px,env(safe-area-inset-right,0px));
+    }
+    .brand{gap:8px}
+    .brand-mark{width:38px;height:38px;border-radius:10px}
+    .brand-mark svg{width:22px;height:22px}
+    .brand-name{font-size:clamp(12.5px,3.6vw,14.5px);white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}
+    html[lang="en"] .brand-name{font-size:clamp(11.5px,3.3vw,13px)}
+    .brand-sub{display:none}
+    .lang-toggle{gap:4px}
+    .lang-toggle button{padding:6px 8px;font-size:13.5px;min-height:40px}
+    .cta{font-size:14.5px;padding:10px 14px;border-radius:10px;min-height:44px}
+
+    .hero{
+      /* With the book hidden on mobile, a full-screen hero left
+         a big empty red space under the devices. The mobile hero
+         now ends just under the button below them, with only a
+         little extra spacing — no unnecessary empty space.
+         Desktop keeps the full-height hero, button above. */
+      height:auto;min-height:0;
+      /* Inner side margins: 15px only, all along the page, so the
+         laptop and phone get the room. */
+      padding:22px 15px 28px;
+    }
+    .hero-bg{filter:brightness(1.08)} /* a touch brighter on phones; blur is baked in */
+    .hero::before{
+      background:
+        radial-gradient(ellipse 84% 46% at 50% 70%, rgba(217,188,130,.32), transparent 72%),
+        /* Same accessibility gradient, compressed to the shorter
+           mobile hero: dark behind the title/checklist at the top,
+           faded out before the phone and laptop begin. */
+        linear-gradient(180deg, rgba(0,0,0,.76) 0%, rgba(0,0,0,.54) 15%, rgba(0,0,0,.08) 30%, rgba(0,0,0,.2) 68%, #050505 100%);
+    }
+    /* The text scrim spans the full phone width so no bright patch
+       of background slips in beside the checklist line. */
+    .hero-copy::before{inset:-26px -40px -20px}
+    /* Title stays on one line at every phone width, Hebrew and English. */
+    html[lang="he"] h1{font-size:clamp(21px,6.9vw,32px)}
+    html[lang="en"] h1{font-size:clamp(14px,4.5vw,20px);letter-spacing:.2px}
+    /* Checklist stays on one readable line on phones: the size
+       follows the width so all three items fit between the 15px
+       margins without wrapping or clipping (English is longer,
+       so it scales a little smaller). */
+    /* Slightly smaller and tighter than before so the bolder
+       (600) checklist still fits on one line inside the 15px
+       margins at every phone width — nothing clipped. */
+    .hero-sub{font-size:min(17.5px,3.22vw);line-height:1.45;padding:0;margin-top:9px;letter-spacing:-.35px}
+    html[lang="en"] .hero-sub{font-size:min(17.5px,2.52vw);letter-spacing:-.4px}
+    .hero-sub .check-item + .check-item{margin-inline-start:6px}
+    .hero-sub .check{margin-inline-end:3px}
+    /* Mobile only: the button sits below the phone and laptop,
+       where the empty red space was. A modest 34px gap above it,
+       not exaggerated. (Desktop keeps it above the mockups.)
+       Readable type: never below 18px on mobile (asked: at least
+       16px), wrapping to two lines on very narrow phones rather
+       than shrinking. */
+    .hero-cta{
+      order:3;
+      width:min(100%,430px);margin-top:34px;
+      /* font/height/padding: shared main-button size, same as below */
+    }
+    /* Laptop first (on the right in Hebrew, shifted right toward
+       the 15px inner margin), phone beside it on the other side
+       with a clear 20px gap between them — no overlap. Both sit
+       on the same row at exactly the same height, tops and
+       bottoms aligned (align-items:flex-end plus the shared
+       height formula below). The pair spans the full width
+       between the 15px inner margins. The PDF book
+       is hidden on mobile only; desktop keeps all three. */
+    .stage{
+      order:2;flex:0 0 auto;width:100%;
+      /* Exactly the pair's height (laptop width x 0.675 + base),
+         so the stage adds no empty space of its own. */
+      height:calc((100vw - 30px) * 0.4975 + 15px);
+      margin-top:34px;padding-inline:0;
+      display:flex;flex-wrap:wrap;
+      justify-content:center;align-items:flex-end;align-content:flex-start;
+      gap:20px;
+    }
+    .laptop-wrap{order:1;z-index:2}
+    .phone-wrap{order:2;z-index:5;margin-inline-start:0;margin-bottom:0}
+    /* Sized so laptop + 20px gap + phone fill the width between
+       the 15px inner margins: with the phone at the laptop's
+       height its width is (laptop width x 0.675 + 31px) x 9/19.2,
+       so the laptop takes 73.7cqw - 25px (the small slack absorbs
+       the keyboard deck, which is 104% of the lid width). */
+    .laptop{width:calc(73.7cqw - 25px);transform:none}
+    .laptop-lid{border-radius:12px 12px 5px 5px;padding:7px 7px 10px}
+    .laptop-screen{border-radius:6px}
+    .laptop-screen>video{width:32%}
+    .laptop-base{width:104%;margin-inline-start:-2%;height:32px}
+    .laptop-ui{padding:10px}
+    .laptop-ui .ui-title{font-size:clamp(14px,4.6cqw,19px);white-space:nowrap}
+    .laptop-ui .ui-row .bar{display:none}
+    .ui-row{font-size:clamp(12px,3.6cqw,15px);margin-top:10px;gap:7px}
+    .ui-row .num{width:22px;height:22px;font-size:10.5px;border-radius:6px}
+    /* Exactly the laptop's total height: lid (width x 0.675) plus
+       the 32px keyboard base, less its 1px overlap — so the phone
+       and laptop share the same top and bottom lines. */
+    .phone{height:calc((73.7cqw - 25px) * 0.675 + 31px);border-radius:26px;padding:6px}
+    .phone::before{top:64px;height:38px}
+    .phone::after{top:74px;height:56px}
+    .phone-screen{border-radius:21px}
+    .phone-notch{width:34%;height:16px;top:7px}
+    .phone-ui{padding:22px 8px 10px}
+    .phone-ui .live{font-size:clamp(7.5px,2.15cqw,9.5px);letter-spacing:0;padding:2px 5px;white-space:nowrap;gap:3px;max-width:100%}
+    .phone-ui .live i{width:5px;height:5px;flex:0 0 auto}
+    .phone-ui .live span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+    .phone-ui .p-title{font-size:12px;line-height:1.15}
+    .phone-ui .p-sub{font-size:9.5px;line-height:1.25}
+    .phone-progress{margin-top:9px}
+
+    /* Quiz screens fill the phone: back button, title, then cards
+       stretched over the remaining height. */
+    .quiz{
+      display:flex;flex-direction:column;
+      min-height:calc(100svh - var(--header-h));
+      /* 15px inner margins all around: on mobile the progress
+         scale is horizontal at the top, so no side room is kept
+         for a vertical rail. */
+      padding:16px 15px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    }
+    .quiz-inner{flex:1 1 auto;display:flex;flex-direction:column;width:100%}
+    .quiz-top{margin-bottom:14px}
+    .back-btn{min-height:44px;padding:10px 18px 10px 14px;font-size:15px}
+    html[dir="ltr"] .back-btn{padding:10px 14px 10px 18px}
+    .quiz-title{font-size:clamp(28px,8.8vw,36px);margin-bottom:18px}
+    html[lang="en"] .quiz-title{font-size:clamp(26px,8vw,34px)}
+    .choice-grid{flex:1 1 auto;min-height:0;gap:12px}
+    /* Woman/man box at half its former height; radio buttons and font
+       sizes are unchanged. */
+    .choice-grid.gender{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);max-width:none;width:100%;flex:0 0 auto;height:min(38svh,340px)}
+    .choice-grid.age{grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(210px,1fr))}
+    .choice-card{display:flex;flex-direction:column;height:100%;border-radius:16px}
+    .choice-card img,.choice-grid.age .choice-card img{
+      flex:1 1 0;min-height:0;width:100%;aspect-ratio:auto;object-position:center 10%;
+    }
+    .choice-bar,.choice-grid.age .choice-bar{
+      flex:0 0 auto;min-height:58px;padding:13px 8px;gap:9px;font-size:20px;
+    }
+    .radio-dot{width:26px;height:26px}
+    .proof{
+      flex:1 1 auto;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;padding:12px 0 28px;
+    }
+    .proof-title{font-size:clamp(36px,10.2vw,46px)}
+    html[lang="en"] .proof-title{font-size:clamp(32px,9vw,42px)}
+    .proof-sub{font-size:clamp(17px,4.8vw,20px);margin-top:18px}
+    .proof-cta{width:min(100%,430px);margin-top:30px}
+    .goal-grid{
+      flex:1 1 auto;min-height:0;width:100%;max-width:none;
+      grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(180px,1fr));gap:12px;
+    }
+    .goal-card{height:100%;justify-content:center;padding:24px 18px;gap:14px;border-radius:18px}
+    .goal-icon{width:76px;height:76px}
+    .goal-icon svg{width:40px;height:40px}
+    .goal-name{font-size:clamp(23px,6.4vw,28px)}
+    .goal-card .radio-dot{width:28px;height:28px}
+    /* Every funnel screen on mobile: the progress scale runs
+       horizontally, right-to-left, at the top above the content —
+       woman/man, age, social proof and goal alike, never
+       vertically at the side. (JS moves the rail into whichever
+       screen is showing, above its content.) */
+    .quiz .progress-rail{
+      position:static;transform:none;width:100%;
+      flex-direction:row;align-items:center;gap:12px;
+      margin:0 0 14px;padding-bottom:24px;
+    }
+    .quiz .rail-percent{flex:0 0 auto}
+    .quiz .rail-track{flex:1 1 auto;width:auto;height:4px}
+    .quiz .rail-fill{top:0;bottom:0;height:auto;width:var(--pct,25%)}
+    .quiz .rail-step{
+      top:50%;margin-inline-start:0;flex-direction:column;gap:5px;
+      transform:translate(50%,-7px);
+    }
+    html[dir="ltr"] .quiz .rail-step{transform:translate(-50%,-7px)}
+    .quiz .rail-step[data-step="1"]{inset-inline-start:25%}
+    .quiz .rail-step[data-step="2"]{inset-inline-start:50%}
+    .quiz .rail-step[data-step="3"]{inset-inline-start:75%}
+    .quiz .rail-step[data-step="4"]{inset-inline-start:100%}
+    .rail-percent{font-size:14px}
+    .rail-track{width:4px;height:min(44svh,380px)}
+    .rail-dot{width:11px;height:11px}
+    .rail-step.current .rail-dot{width:14px;height:14px}
+    .rail-num{font-size:12px}
+    .rail-step{gap:6px;margin-inline-start:-7px}
+  }
+  /* Tall phones: the mockups grow with the extra height. */
+  @media (max-width:720px) and (min-height:860px){
+    .stage{gap:24px 20px}
+    /* Phone height stays tied to the laptop's — same height. */
+  }
+  /* Short phones: everything tightens so the hero and each quiz
+     screen still fit without clipping. */
+  @media (max-width:720px) and (max-height:700px){
+    :root{--header-h:58px}
+    .hero{padding-top:16px;padding-bottom:20px}
+    html[lang="he"] h1{font-size:clamp(20px,6.6vw,27px)}
+    .hero-sub{margin-top:7px}
+    .hero-cta{margin-top:20px} /* size stays the shared main-button size */
+    /* Same modest spacing and 15px side margins; the stage is
+       exactly the pair's height with the shorter keyboard base. */
+    .stage{margin-top:20px;gap:10px 20px;height:calc((100vw - 30px) * 0.4975 + 11px)}
+    .laptop{width:calc(73.7cqw - 25px)}
+    .laptop-base{height:28px}
+    .phone{height:calc((73.7cqw - 25px) * 0.675 + 27px)}
+    .quiz{padding-top:12px}
+    .quiz-top{margin-bottom:10px}
+    .quiz-title{font-size:clamp(26px,8.2vw,32px);margin-bottom:12px}
+    .choice-grid.gender{grid-template-rows:minmax(0,1fr);height:min(36svh,300px)}
+    .choice-grid.age{grid-template-rows:repeat(2,minmax(180px,1fr))}
+    .goal-grid{grid-template-rows:repeat(2,minmax(150px,1fr))}
+    .goal-icon{width:64px;height:64px}
+    .goal-icon svg{width:34px;height:34px}
+    .proof-title{font-size:clamp(32px,9.4vw,40px)}
+  }
+  @media (max-width:400px){
+    .header-inner{gap:6px}
+    .brand{gap:6px}
+    .brand-mark{width:34px;height:34px}
+    .brand-name{font-size:13px}
+    .cta{font-size:13.5px;padding:9px 11px}
+    .lang-toggle button{padding:6px 7px;font-size:13px}
+  }
+  @media (max-width:340px){
+    .brand-mark{display:none}
+    .cta{font-size:13px;padding:8px 10px}
+    .lang-toggle button{padding:5px 5px;font-size:12.5px}
+    .quiz{padding-inline:15px}
+  }
+  /* Tablets in portrait: a little more air around the desktop row. */
+  @media (min-width:721px) and (max-width:900px){
+    .hero{padding-inline:20px}
+    .quiz{padding-inline-start:76px}
+  }
+  /* Phones on their side: shorter header, hero sized to the low
+     screen, quiz cards in rows instead of a tall stack. */
+  @media (orientation:landscape) and (max-height:520px){
+    :root{--header-h:54px}
+    .brand-mark{width:34px;height:34px}
+    .brand-name{font-size:15px}
+    .brand-sub{display:none}
+    .lang-toggle button{min-height:36px;padding:4px 10px}
+    .cta{min-height:40px;padding:8px 16px;font-size:14.5px}
+    .hero{height:auto;min-height:calc(100svh - var(--header-h));padding:14px 18px 16px}
+    html[lang="he"] h1{font-size:clamp(26px,4.6vw,38px)}
+    html[lang="en"] h1{font-size:clamp(22px,3.6vw,32px)}
+    .hero-sub{font-size:16px;margin-top:7px}
+    .hero-cta{margin-top:11px} /* size stays the shared main-button size */
+    .stage{flex:0 0 auto;height:min(58svh,300px);margin-top:12px;gap:clamp(18px,3vw,34px);flex-wrap:nowrap}.phone-wrap,.laptop-wrap{order:0}
+    .phone-wrap{margin-inline-start:0;margin-bottom:0}
+    .laptop{width:min(104cqh,38cqw)}
+    .laptop-base{height:38px}
+    .phone{height:min(100cqh,22cqw)}
+    .quiz{padding-inline:18px}
+    .quiz .progress-rail{
+      position:static;transform:none;width:100%;
+      flex-direction:row;align-items:center;gap:12px;
+      margin:0 0 12px;padding-bottom:24px;
+    }
+    .quiz .rail-percent{flex:0 0 auto}
+    .quiz .rail-track{flex:1 1 auto;width:auto;height:4px}
+    .quiz .rail-fill{top:0;bottom:0;height:auto;width:var(--pct,25%)}
+    .quiz .rail-step{
+      top:50%;margin-inline-start:0;flex-direction:column;gap:5px;
+      transform:translate(50%,-7px);
+    }
+    html[dir="ltr"] .quiz .rail-step{transform:translate(-50%,-7px)}
+    .quiz .rail-step[data-step="1"]{inset-inline-start:25%}
+    .quiz .rail-step[data-step="2"]{inset-inline-start:50%}
+    .quiz .rail-step[data-step="3"]{inset-inline-start:75%}
+    .quiz .rail-step[data-step="4"]{inset-inline-start:100%}
+    .quiz-title{font-size:clamp(26px,4vw,34px);margin-bottom:14px}
+    .choice-grid.gender{max-width:640px}
+    .choice-card img{aspect-ratio:4/3.4}
+    .choice-grid.age .choice-card img{aspect-ratio:4/4}
+    .goal-grid{grid-template-columns:1fr 1fr}
+    .proof-title{font-size:40px}
+  }
+  /* Phones on their side are mobile too: no PDF book there either.
+     Width-capped so a short desktop window keeps the book. */
+  @media (orientation:landscape) and (max-height:520px) and (max-width:960px){
+  }
+  @media (prefers-reduced-motion:reduce){
+    .phone-ui .live i{animation:none}
+    .cta,.choice-card,.goal-card,.radio-dot,.radio-dot::after,.back-btn,.rail-fill,.rail-dot,.rail-num{transition:none}
+  }
+</style>
+
+<style>
+  .hero-logo { width:100%; max-width:520px; height:auto; display:block; margin:0 auto 10px; }
+  .hero-slogan { text-align:center; direction:ltr; letter-spacing:3px; font-weight:700; font-size:14px; color:#C4A46B; margin:4px 0 10px; }
+  .hero-tagline { text-align:center; font-size:17px; font-weight:600; margin:0 0 8px; }
+  .hero-mainhead { text-align:center; font-size:21px; font-weight:800; line-height:1.35; margin:0 0 14px; }
+</style>
+<style>
+body{background:#050505;}
+main{background:radial-gradient(900px 480px at 85% -60px, rgba(196,164,107,.10), transparent 60%),radial-gradient(720px 460px at 6% 34%, rgba(196,164,107,.06), transparent 60%),#050505;}
+.hero{min-height:0!important;height:auto!important;padding-top:20px;padding-bottom:4px;}
+.brand-mark{width:50px!important;height:50px!important;}
+.brand-name{font-size:clamp(18px,2.4vw,23px)!important;}
+.method,.flextime,.trainwith{background:transparent!important;}
+.laptop-ui{flex:1 1 auto;min-width:0;padding:10px 12px;}
+.laptop-ui .ui-title{white-space:normal!important;}
+.laptop-ui .ui-row{min-width:0;}
+.laptop-ui .ui-row span{overflow-wrap:break-word;}
+.phone-ui{padding-inline:12px;}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark"><img src="assets/onyx360-symbol-ring-white-gold.jpg" alt="ONYX360" style="width:48px;height:48px;border-radius:50%;object-fit:cover;display:block;"></span>
+      <span class="brand-text">
+        <span class="brand-name" data-i18n="brandName">ONYX360</span>
+      </span>
+    </div>
+    <div class="header-actions">
+      <div class="lang-toggle" role="group" aria-label="שפה / Language">
+        <button type="button" id="langHe" aria-pressed="true">עברית</button>
+        <button type="button" id="langEn" aria-pressed="false" aria-label="English">אנגלית</button>
+      </div>
+      <button type="button" class="cta" id="ctaBtn" data-i18n="cta">אני רוצה את זה!</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- Home screen: the hero, then the trust section below it for
+     whoever scrolls. One screen, so the funnel hides both together. -->
+<div class="screen" id="screenHome">
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <div class="hero-copy">
+        <h1 data-i18n="title">ONYX<span class="accent">360</span></h1>
+        <p class="hero-slogan" data-i18n="slogan">BUILD TO GO BEYOND</p>
+  </div>
+
+  <button type="button" class="cta hero-cta" id="startBtn" data-i18n="startCta">אני רוצה תוכנית אימונים מסודרת</button>
+
+</section>
+      <section class="method" style="background:transparent;color:#FFFFFF;padding:22px 22px 26px;">
+        <h2 style="margin:0 0 4px;font-size:24px;font-weight:900;text-align:center;" data-i18n="methodTitle">השיטה של ONYX360</h2>
+        <p style="margin:0 0 18px;text-align:center;font-size:15px;color:#D8D8D8;" data-i18n="methodIntro">זו המהות של ONYX360 — מעגל אחד שמתחיל באבחון ולא עוצר עד שרואים התקדמות.</p>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;max-width:880px;margin:0 auto;">
+          <div style="flex:1 1 240px;font-size:15.5px;line-height:1.55;">
+            <p style="margin:0 0 10px;"><span style="color:#C4A46B;font-weight:900;">✓</span> <b data-i18n="m1t">אבחון אישי</b> — <span data-i18n="m1x">עונים על שאלון אבחון, והתוכנית נבנית בדיוק בשבילך</span></p>
+            <p style="margin:0 0 10px;"><span style="color:#C4A46B;font-weight:900;">✓</span> <b data-i18n="m2t">תכנון</b> — <span data-i18n="m2x">תוכנית אימונים אישית, לא תוכנית גנרית</span></p>
+            <p style="margin:0 0 10px;"><span style="color:#C4A46B;font-weight:900;">✓</span> <b data-i18n="m3t">אימון</b> — <span data-i18n="m3x">מתאמנים איתך, מהחזרה הראשונה ועד האחרונה</span></p>
+            <p style="margin:0 0 10px;"><span style="color:#C4A46B;font-weight:900;">✓</span> <b data-i18n="m4t">מעקב</b> — <span data-i18n="m4x">המשוב שלך אחרי כל אימון: קשה מדי, קל מדי, או בדיוק</span></p>
+            <p style="margin:0 0 10px;"><span style="color:#C4A46B;font-weight:900;">✓</span> <b data-i18n="m5t">התאמה</b> — <span data-i18n="m5x">התוכנית משתנה ומתעדכנת לפי המשוב שלך</span></p>
+            <p style="margin:0;"><span style="color:#C4A46B;font-weight:900;">✓</span> <b data-i18n="m6t">התקדמות</b> — <span data-i18n="m6x">רואים את כל ההתקדמות שלך מול העיניים</span></p>
+          </div>
+        </div>
+          <div style="flex:1 1 260px;text-align:center;">
+            <img src="assets/onyx360-method-ring.jpg" alt="ONYX360 METHOD" style="width:100%;max-width:330px;height:auto;">
+          </div>
+      </section>
+
+<!-- Trust section: who the coach is, big numbers, certificates.
+     Name, numbers and certificate frames are temporary placeholders
+     the client will replace with the real ones. -->
+<section class="trust" id="trustSection" style="background:#111111;color:#FFFFFF;padding:30px 22px;text-align:center;">
+        <h2 style="margin:0 0 14px;font-size:24px;font-weight:900;" data-i18n="ctaBandTitle">מוכנים להתחיל?</h2>
+        <button type="button" class="cta" id="trustCta" data-i18n="ctaBandBtn">אני רוצה למצוא את התוכנית שלי</button>
+      </section>
+      <section class="flextime" style="background:transparent;color:#FFFFFF;padding:30px 22px;">
+        <h2 style="margin:0 0 4px;font-size:24px;font-weight:900;text-align:center;direction:ltr;">ONYX FLEX TIME</h2>
+        <p style="margin:0 0 16px;text-align:center;font-size:15.5px;" data-i18n="flexQ">כמה זמן יש לך היום?</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;max-width:880px;margin:0 auto;">
+          <div style="flex:1 1 150px;background:#000000;color:#FFFFFF;border:2px solid #C4A46B;border-radius:12px;padding:16px;text-align:center;">
+            <div style="font-size:26px;font-weight:900;direction:ltr;">15 <span style="font-size:14px;" data-i18n="min">דקות</span></div>
+            <div style="font-weight:800;direction:ltr;">Quick</div>
+          </div>
+          <div style="flex:1 1 150px;background:#000000;color:#FFFFFF;border:2px solid #303236;border-radius:12px;padding:16px;text-align:center;">
+            <div style="font-size:26px;font-weight:900;direction:ltr;">30 <span style="font-size:14px;" data-i18n="min">דקות</span></div>
+            <div style="font-weight:800;direction:ltr;">Standard</div>
+          </div>
+          <div style="flex:1 1 150px;background:#000000;color:#FFFFFF;border:2px solid #303236;border-radius:12px;padding:16px;text-align:center;">
+            <div style="font-size:26px;font-weight:900;direction:ltr;">45 <span style="font-size:14px;" data-i18n="min">דקות</span></div>
+            <div style="font-weight:800;direction:ltr;">Full</div>
+          </div>
+        </div>
+        <p style="margin:14px 0 0;text-align:center;font-size:14.5px;color:#303236;" data-i18n="flexNote">גם גרסת 15 דקות מלאה נחשבת אימון שהושלם.</p>
+      </section>
+      <section class="trainwith" style="background:#111111;color:#FFFFFF;padding:30px 22px;text-align:center;">
+        <h2 style="margin:0 0 8px;font-size:24px;font-weight:900;direction:ltr;">ONYX TRAIN WITH YOU</h2>
+        <p style="margin:0 auto;max-width:560px;font-size:15.5px;line-height:1.6;color:#F3F3F0;" data-i18n="trainText">אימון מונחה מלא: דמות מאמן מבצעת איתך את האימון, בקצב שלך.</p>
+      </section>
+      <section class="devices-bottom" style="padding:26px 22px 36px;">
+  <div class="stage" aria-label="הדמיית המוצר: לפטופ וטלפון עם סרטוני אימון">
+    <div class="device phone-wrap">
+      <div class="phone">
+        <div class="phone-screen" id="phoneScreen"
+             aria-label="סרטון אימון מתנגן בלופ">
+          <video id="workoutVideo" src="assets/12d15bd0c2.mp4" poster="assets/e506dd64d7.jpg"
+                 autoplay muted loop playsinline webkit-playsinline preload="auto"
+                 disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"></video>
+          <span class="phone-notch" aria-hidden="true"></span>
+          <div class="phone-ui" aria-hidden="true">
+            <span class="live"><i></i><span data-i18n="live">סרטון אימון</span></span>
+            <div class="p-title" data-i18n="phoneTitle">אימון מהטלפון</div>
+            <div class="p-sub" data-i18n="phoneSub">צופים ומתאמנים יחד</div>
+            <div class="phone-progress"><i id="progressBar"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="device laptop-wrap">
+      <div class="laptop">
+        <div class="laptop-lid">
+        <div class="laptop-screen">
+          <video id="laptopVideo" src="assets/7cca856735.mp4" poster="assets/ec3b772335.jpg"
+                 autoplay muted loop playsinline webkit-playsinline preload="auto"
+                 disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"
+                 aria-label="סרטון אימון מתח מתנגן במסך הלפטופ"></video>
+          <div class="laptop-ui">
+            <div class="ui-title" data-i18n="laptopTitle">תוכנית <span class="accent">האימונים</span></div>
+            <div class="ui-row"><span class="num">01</span><span data-i18n="row1">אימון כוח</span><span class="bar"><i style="width:82%"></i></span></div>
+            <div class="ui-row"><span class="num">02</span><span data-i18n="row2">אימון רגליים</span><span class="bar"><i style="width:64%"></i></span></div>
+            <div class="ui-row"><span class="num">03</span><span data-i18n="row3">אימון גב</span><span class="bar"><i style="width:45%"></i></span></div>
+          </div>
+        </div>
+        </div>
+        <div class="laptop-base" aria-hidden="true">
+          <span class="laptop-keys"></span>
+          <span class="laptop-trackpad"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+      </section>
+</div>
+
+<!-- Step 1: woman / man -->
+<section class="quiz screen" id="screenGender" hidden>
+  <div class="quiz-bg" aria-hidden="true"></div>
+  <div class="quiz-inner">
+    <div class="quiz-top">
+      <button type="button" class="back-btn" data-back="screenHome">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        <span data-i18n="back">חזרה</span>
+      </button>
+    </div>
+    <h2 class="quiz-title" tabindex="-1" data-i18n="genderTitle">מי <span class="accent">מתאמן?</span></h2>
+    <div class="choice-grid gender" role="radiogroup" aria-label="בחירת אישה או גבר">
+      <label class="choice-card">
+        <input type="radio" name="gender" value="woman">
+        <img loading="lazy" decoding="async" fetchpriority="low" src="assets/6ec5e51251.jpg" alt="אישה בבגדי אימון במכון כושר כהה עם תאורה אדומה" data-alt-he="אישה בבגדי אימון במכון כושר כהה עם תאורה אדומה" data-alt-en="Woman in workout clothes in a dark gym with red lighting">
+        <span class="choice-bar"><span class="radio-dot" aria-hidden="true"></span><span data-i18n="woman">אישה</span></span>
+      </label>
+      <label class="choice-card">
+        <input type="radio" name="gender" value="man">
+        <img loading="lazy" decoding="async" fetchpriority="low" src="assets/3bcc6fa4b8.jpg" alt="גבר בבגדי אימון במכון כושר כהה עם תאורה אדומה" data-alt-he="גבר בבגדי אימון במכון כושר כהה עם תאורה אדומה" data-alt-en="Man in workout clothes in a dark gym with red lighting">
+        <span class="choice-bar"><span class="radio-dot" aria-hidden="true"></span><span data-i18n="man">גבר</span></span>
+      </label>
+    </div>
+  </div>
+</section>
+
+<!-- Step 2: age -->
+<section class="quiz screen" id="screenAge" hidden>
+  <div class="quiz-bg" aria-hidden="true"></div>
+  <div class="quiz-inner">
+    <div class="quiz-top">
+      <button type="button" class="back-btn" data-back="screenGender">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        <span data-i18n="back">חזרה</span>
+      </button>
+    </div>
+    <h2 class="quiz-title" tabindex="-1" data-i18n="ageTitle">מה <span class="accent">הגיל שלך?</span></h2>
+    <div class="choice-grid age" role="radiogroup" aria-label="בחירת גיל">
+      <label class="choice-card">
+        <input type="radio" name="age" value="18-29">
+        <img class="age-img" loading="lazy" decoding="async" fetchpriority="low" src="assets/361a055635.jpg" alt="" data-woman="assets/361a055635.jpg" data-man="assets/92c427508f.jpg">
+        <span class="choice-bar"><span class="radio-dot" aria-hidden="true"></span><span class="age-num">18–29</span></span>
+      </label>
+      <label class="choice-card">
+        <input type="radio" name="age" value="30-39">
+        <img class="age-img" loading="lazy" decoding="async" fetchpriority="low" src="assets/6ec5e51251.jpg" alt="" data-woman="assets/6ec5e51251.jpg" data-man="assets/3bcc6fa4b8.jpg">
+        <span class="choice-bar"><span class="radio-dot" aria-hidden="true"></span><span class="age-num">30–39</span></span>
+      </label>
+      <label class="choice-card">
+        <input type="radio" name="age" value="40-49">
+        <img class="age-img" loading="lazy" decoding="async" fetchpriority="low" src="assets/b6e7e6bfe1.jpg" alt="" data-woman="assets/b6e7e6bfe1.jpg" data-man="assets/f70b2b8ff8.jpg">
+        <span class="choice-bar"><span class="radio-dot" aria-hidden="true"></span><span class="age-num">40–49</span></span>
+      </label>
+      <label class="choice-card">
+        <input type="radio" name="age" value="50+">
+        <img class="age-img" loading="lazy" decoding="async" fetchpriority="low" src="assets/302c005403.jpg" alt="" data-woman="assets/302c005403.jpg" data-man="assets/c2927d9731.jpg">
+        <span class="choice-bar"><span class="radio-dot" aria-hidden="true"></span><span class="age-num">50+</span></span>
+      </label>
+    </div>
+  </div>
+</section>
+
+<!-- Step 3: social proof -->
+<section class="quiz screen" id="screenProof" hidden>
+  <div class="quiz-bg" aria-hidden="true"></div>
+  <div class="quiz-inner">
+    <div class="quiz-top">
+      <button type="button" class="back-btn" data-back="screenAge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        <span data-i18n="back">חזרה</span>
+      </button>
+    </div>
+    <div class="proof">
+      <h2 class="proof-title" id="proofTitle" tabindex="-1">שיטה אחת שמתפתחת יחד איתך</h2>
+      <p class="proof-sub" id="proofSub">אבחון אישי — ואז תוכנית שמתאימה את עצמה אלייך</p>
+      <button type="button" class="cta proof-cta" id="proofContinue" data-i18n="continueBtn">המשך</button>
+    </div>
+  </div>
+</section>
+
+<!-- Step 4: goal -->
+<!-- Later (not built yet): purchase screen, then a post-purchase screen
+     "בחרת נכון, כל הכבוד!" with red, white and pink fireworks. -->
+<section class="quiz screen" id="screenGoal" hidden>
+  <div class="quiz-bg" aria-hidden="true"></div>
+  <div class="quiz-inner">
+    <div class="quiz-top">
+      <button type="button" class="back-btn" data-back="screenProof">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        <span data-i18n="back">חזרה</span>
+      </button>
+    </div>
+    <h2 class="quiz-title" tabindex="-1" data-i18n="goalTitle">מה המטרה <span class="accent">העיקרית שלך?</span></h2>
+    <div class="goal-grid" role="radiogroup" aria-label="בחירת מטרה">
+      <label class="goal-card">
+        <input type="radio" name="goal" value="muscle">
+        <span class="goal-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><circle cx="12" cy="12" r="8" stroke="#D9BC82" stroke-width="2.2"/><path d="M12 4a8 8 0 0 1 5.7 2.3" stroke="#C4A46B" stroke-width="3.2"/></svg>
+        </span>
+        <span class="goal-name" data-i18n="goalMuscle">לבנות שריר</span>
+        <span class="radio-dot" aria-hidden="true"></span>
+      </label>
+      <label class="goal-card">
+        <input type="radio" name="goal" value="weight">
+        <span class="goal-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#D9BC82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.8 3.2-1.6 4.9-3 6.6C7.7 11.1 6.5 12.7 6.5 15a5.5 5.5 0 0 0 11 0c0-1.9-.8-3.4-1.8-4.9-.5 1-1.2 1.8-2.2 2.4.3-3-.6-6.4-1.5-9.5z"/></svg>
+        </span>
+        <span class="goal-name" data-i18n="goalWeight">לרדת במשקל ולהוריד שומן</span>
+        <span class="radio-dot" aria-hidden="true"></span>
+      </label>
+    </div>
+  </div>
+</section>
+</main>
+
+  <div class="progress-rail" id="progressRail" hidden role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" aria-label="התקדמות: 25%">
+    <span class="rail-percent" id="railPercent">25%</span>
+    <div class="rail-track" aria-hidden="true">
+      <div class="rail-fill" id="railFill"></div>
+      <span class="rail-step" data-step="1" style="top:25%"><span class="rail-dot"></span><span class="rail-num">01</span></span>
+      <span class="rail-step" data-step="2" style="top:50%"><span class="rail-dot"></span><span class="rail-num">02</span></span>
+      <span class="rail-step" data-step="3" style="top:75%"><span class="rail-dot"></span><span class="rail-num">03</span></span>
+      <span class="rail-step" data-step="4" style="top:100%"><span class="rail-dot"></span><span class="rail-num">04</span></span>
+    </div>
+  </div>
+
+<script>
+(function(){
+  var STRINGS = {
+    he: {
+      ctaBandTitle: 'מוכנים להתחיל?',
+      ctaBandBtn: 'אני רוצה למצוא את התוכנית שלי',
+      slogan: 'BUILD TO GO BEYOND',
+      tagline: 'לא רק אומרים לך מה לעשות. מתאמנים איתך, מהחזרה הראשונה ועד האחרונה.',
+      mainHead: 'לא עוד תוכנית אימון גנרית, אלא <span class="accent">שיטת אימון</span> שמתפתחת יחד איתך',
+      methodTitle: 'השיטה של ONYX360',
+      methodIntro: 'זו המהות של ONYX360 — מעגל אחד שמתחיל באבחון ולא עוצר עד שרואים התקדמות.',
+      m1t: 'אבחון אישי', m1x: 'עונים על שאלון אבחון, והתוכנית נבנית בדיוק בשבילך',
+      m2t: 'תכנון', m2x: 'תוכנית אימונים אישית, לא תוכנית גנרית',
+      m3t: 'אימון', m3x: 'מתאמנים איתך, מהחזרה הראשונה ועד האחרונה',
+      m4t: 'מעקב', m4x: 'המשוב שלך אחרי כל אימון: קשה מדי, קל מדי, או בדיוק',
+      m5t: 'התאמה', m5x: 'התוכנית משתנה ומתעדכנת לפי המשוב שלך',
+      m6t: 'התקדמות', m6x: 'רואים את כל ההתקדמות שלך מול העיניים',
+      flexQ: 'כמה זמן יש לך היום?', min: 'דקות',
+      flexNote: 'גם גרסת 15 דקות מלאה נחשבת אימון שהושלם.',
+      trainText: 'אימון מונחה מלא: דמות מאמן מבצעת איתך את האימון, בקצב שלך.',
+      brandName: 'ONYX360',
+      brandSub: 'שיטת אימון שמתפתחת איתך',
+      cta: 'אני רוצה את זה!',
+      title: 'ONYX<span class="accent">360</span>',
+      sub: '<span class="check-item"><span class="check" aria-hidden="true">✓</span>תוכנית אימונים יומית</span><span class="check-item"><span class="check" aria-hidden="true">✓</span>תזונה בריאה</span><span class="check-item"><span class="check" aria-hidden="true">✓</span>ליווי אישי פעם בשבוע</span>',
+      bookSmall: 'המדריך המלא',
+      bookBig: 'בניית<br><span class="accent">שריר</span>',
+      bookSpine: 'המדריך המלא · בניית שריר',
+      bookFoot: 'תוכנית אימונים מלאה',
+      live: 'סרטון אימון',
+      phoneTitle: 'אימון מהטלפון',
+      phoneSub: 'צופים ומתאמנים יחד',
+      laptopTitle: 'תוכנית <span class="accent">האימונים</span>',
+      row1: 'אימון כוח', row2: 'אימון רגליים', row3: 'אימון גב',
+      docTitle: 'ONYX360 | BUILD TO GO BEYOND',
+      videoLabel: 'סרטון אימון מתנגן בלופ',
+      startCta: 'אני רוצה תוכנית אימונים מסודרת',
+      scrollCue: 'להכיר את המאמן',
+      back: 'חזרה',
+      step1: 'שלב 1 מתוך 4', step2: 'שלב 2 מתוך 4', step3: 'שלב 3 מתוך 4', step4: 'שלב 4 מתוך 4',
+      genderTitle: 'מי <span class="accent">מתאמן?</span>',
+      woman: 'אישה', man: 'גבר',
+      ageTitle: 'מה <span class="accent">הגיל שלך?</span>',
+      continueBtn: 'המשך',
+      goalTitle: 'מה המטרה <span class="accent">העיקרית שלך?</span>',
+      goalMuscle: 'לבנות שריר',
+      goalWeight: 'לרדת במשקל ולהוריד שומן'
+    },
+    en: {
+      ctaBandTitle: 'Ready to start?',
+      ctaBandBtn: 'I want to find my plan',
+      slogan: 'BUILD TO GO BEYOND',
+      tagline: 'We don\'t just tell you what to do. We train with you, from the first rep to the last.',
+      mainHead: 'Not another generic workout plan, but a <span class="accent">training method</span> that evolves with you',
+      methodTitle: 'The ONYX360 Method',
+      methodIntro: 'This is the essence of ONYX360 — one cycle that starts with an assessment and does not stop until you see progress.',
+      m1t: 'Personal assessment', m1x: 'You answer an assessment questionnaire, and the plan is built personally for you',
+      m2t: 'Planning', m2x: 'A personal training plan, not a generic one',
+      m3t: 'Training', m3x: 'We train with you, from the first rep to the last',
+      m4t: 'Tracking', m4x: 'Your feedback after every workout: too hard, too easy, or just right',
+      m5t: 'Adaptation', m5x: 'The plan changes and updates based on your feedback',
+      m6t: 'Progress', m6x: 'You see all your progress in front of you',
+      flexQ: 'How much time do you have today?', min: 'min',
+      flexNote: 'Even a full 15-minute version counts as a completed workout.',
+      trainText: 'A full guided workout: a trainer figure performs the workout with you, at your pace.',
+      brandName: 'ONYX360',
+      brandSub: 'A training method that evolves with you',
+      cta: 'I want this!',
+      title: 'ONYX<span class="accent">360</span>',
+      sub: '<span class="check-item"><span class="check" aria-hidden="true">✓</span>Daily workout plan</span><span class="check-item"><span class="check" aria-hidden="true">✓</span>Healthy nutrition</span><span class="check-item"><span class="check" aria-hidden="true">✓</span>Personal guidance once a week</span>',
+      bookSmall: 'THE COMPLETE GUIDE',
+      bookBig: 'Building<br><span class="accent">Muscle</span>',
+      bookSpine: 'THE COMPLETE GUIDE · BUILDING MUSCLE',
+      bookFoot: 'Full workout plan',
+      live: 'WORKOUT VIDEO',
+      phoneTitle: 'Train from your phone',
+      phoneSub: 'Watch and train along',
+      laptopTitle: 'Workout <span class="accent">Plan</span>',
+      row1: 'Strength', row2: 'Legs', row3: 'Back',
+      docTitle: 'ONYX360 | BUILD TO GO BEYOND',
+      videoLabel: 'Workout video playing on a loop',
+      startCta: 'I want a structured workout plan',
+      scrollCue: 'Meet your coach',
+      back: 'Back',
+      step1: 'Step 1 of 4', step2: 'Step 2 of 4', step3: 'Step 3 of 4', step4: 'Step 4 of 4',
+      genderTitle: 'Who is <span class="accent">training?</span>',
+      woman: 'Woman', man: 'Man',
+      ageTitle: 'What is <span class="accent">your age?</span>',
+      continueBtn: 'Continue',
+      goalTitle: 'What is your <span class="accent">main goal?</span>',
+      goalMuscle: 'Build muscle',
+      goalWeight: 'Lose weight and shed fat'
+    }
+  };
+
+  var lang = 'he';
+  var heBtn = document.getElementById('langHe');
+  var enBtn = document.getElementById('langEn');
+  var state = { gender: 'woman', age: '50+' };
+  var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function setLang(next){
+    lang = next;
+    var dict = STRINGS[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'he') ? 'rtl' : 'ltr';
+    document.title = dict.docTitle;
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++){
+      var key = nodes[i].getAttribute('data-i18n');
+      if (dict[key]) nodes[i].innerHTML = dict[key];
+    }
+    heBtn.setAttribute('aria-pressed', lang === 'he' ? 'true' : 'false');
+    enBtn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+    document.getElementById('phoneScreen').setAttribute('aria-label', dict.videoLabel);
+    var altImgs = document.querySelectorAll('[data-alt-he]');
+    for (var j = 0; j < altImgs.length; j++){
+      altImgs[j].alt = altImgs[j].getAttribute(lang === 'he' ? 'data-alt-he' : 'data-alt-en');
+    }
+    renderProof();
+    syncAgeImages();
+    updateRail();
+  }
+  heBtn.addEventListener('click', function(){ setLang('he'); });
+  enBtn.addEventListener('click', function(){ setLang('en'); });
+
+  /* ---------- Quiz flow ---------- */
+  var AGE_LABELS = { '18-29':'18–29', '30-39':'30–39', '40-49':'40–49', '50+':'50+' };
+
+  function renderProof(){
+    var title = document.getElementById('proofTitle');
+    var sub = document.getElementById('proofSub');
+    var age = AGE_LABELS[state.age] || state.age;
+    if (lang === 'he'){
+      if (state.gender === 'woman'){
+        title.textContent = 'שיטה אחת שמתפתחת יחד איתך';
+        sub.innerHTML = 'אבחון אישי לנשים בגיל <span class="age-num">' + age + '</span> — ואז תוכנית שמתאימה את עצמה אלייך';
+      } else {
+        title.textContent = 'שיטה אחת שמתפתחת יחד איתך';
+        sub.innerHTML = 'אבחון אישי לגברים בגיל <span class="age-num">' + age + '</span> — ואז תוכנית שמתאימה את עצמה אלייך';
+      }
+    } else {
+      if (state.gender === 'woman'){
+        title.textContent = 'One method that evolves with you';
+        sub.innerHTML = 'A personal assessment for women aged ' + age + ' — then a plan that adapts to you';
+      } else {
+        title.textContent = 'One method that evolves with you';
+        sub.innerHTML = 'A personal assessment for men aged ' + age + ' — then a plan that adapts to you';
+      }
+    }
+  }
+
+  function syncAgeImages(){
+    var imgs = document.querySelectorAll('.age-img');
+    for (var i = 0; i < imgs.length; i++){
+      var src = imgs[i].getAttribute(state.gender === 'woman' ? 'data-woman' : 'data-man');
+      if (imgs[i].getAttribute('src') !== src) imgs[i].src = src;
+      var card = imgs[i].closest('.choice-card');
+      var input = card ? card.querySelector('input[name="age"]') : null;
+      var age = input ? (AGE_LABELS[input.value] || input.value) : '';
+      if (lang === 'he'){
+        imgs[i].alt = (state.gender === 'woman' ? 'אישה' : 'גבר') + ' בגיל ' + age + ' בבגדי אימון במכון כושר כהה עם תאורה אדומה';
+      } else {
+        imgs[i].alt = (state.gender === 'woman' ? 'Woman' : 'Man') + ' aged ' + age + ' in workout clothes in a dark gym with red lighting';
+      }
+    }
+  }
+
+  var SCREEN_STEP = { screenGender:1, screenAge:2, screenProof:3, screenGoal:4 };
+  var currentStep = 0;
+
+  function updateRail(){
+    var rail = document.getElementById('progressRail');
+    /* The rail lives inside whichever funnel screen is showing,
+       above its content — horizontal at the top on mobile on every
+       screen (woman/man, age, proof, goal), the usual fixed
+       vertical rail on desktop. */
+    var screenIds = ['screenHome','screenGender','screenAge','screenProof','screenGoal'];
+    var screenEl = document.getElementById(screenIds[currentStep] || 'screenHome');
+    var content = screenEl ? screenEl.querySelector('.choice-grid, .proof, .goal-grid') : null;
+    if (currentStep && content){
+      if (rail.nextSibling !== content) content.parentNode.insertBefore(rail, content);
+    } else if (rail.parentNode !== document.body){
+      document.body.appendChild(rail);
+    }
+    if (!currentStep){ rail.hidden = true; return; }
+    rail.hidden = false;
+    var pct = currentStep * 25;
+    rail.style.setProperty('--pct', pct + '%');
+    document.getElementById('railPercent').textContent = pct + '%';
+    rail.setAttribute('aria-valuenow', pct);
+    rail.setAttribute('aria-label', (lang === 'he' ? 'התקדמות: ' : 'Progress: ') + pct + '%');
+    var steps = rail.querySelectorAll('.rail-step');
+    for (var i = 0; i < steps.length; i++){
+      var n = parseInt(steps[i].getAttribute('data-step'), 10);
+      steps[i].classList.toggle('done', n <= currentStep);
+      steps[i].classList.toggle('current', n === currentStep);
+    }
+  }
+
+  function showScreen(id){
+    currentStep = SCREEN_STEP[id] || 0;
+    updateRail();
+    var screens = document.querySelectorAll('.screen');
+    for (var i = 0; i < screens.length; i++){
+      screens[i].hidden = (screens[i].id !== id);
+    }
+    window.scrollTo(0, 0);
+    var target = document.getElementById(id);
+    var heading = target.querySelector('.quiz-title, .proof-title');
+    if (heading) heading.focus({ preventScroll: true });
+    if (typeof videos !== 'undefined' && videos){
+      if (id !== 'screenHome'){ videos.forEach(function(v){ v.pause(); }); }
+      else { playVideo(); }
+    }
+  }
+
+  function advance(id){
+    setTimeout(function(){ showScreen(id); }, reducedMotion ? 60 : 380);
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function(){ showScreen('screenGender'); });
+  document.getElementById('trustCta').addEventListener('click', function(){ showScreen('screenGender'); });
+  });
+  document.getElementById('ctaBtn').addEventListener('click', function(){ showScreen('screenGender'); });
+  document.getElementById('proofContinue').addEventListener('click', function(){ showScreen('screenGoal'); });
+
+  var backBtns = document.querySelectorAll('[data-back]');
+  for (var b = 0; b < backBtns.length; b++){
+    backBtns[b].addEventListener('click', function(){ showScreen(this.getAttribute('data-back')); });
+  }
+
+  /* 'click' as well as 'change': tapping the already-selected card after
+     going back fires no 'change', and must still move forward. */
+  var genderInputs = document.querySelectorAll('input[name="gender"]');
+  for (var g = 0; g < genderInputs.length; g++){
+    genderInputs[g].addEventListener('click', function(){
+      state.gender = this.value;
+      syncAgeImages();
+      renderProof();
+      advance('screenAge');
+    });
+  }
+
+  var ageInputs = document.querySelectorAll('input[name="age"]');
+  for (var a = 0; a < ageInputs.length; a++){
+    ageInputs[a].addEventListener('click', function(){
+      state.age = this.value;
+      renderProof();
+      advance('screenProof');
+    });
+  }
+
+  /* Both videos — phone and laptop — play by themselves, muted, on
+     a loop: no tap, no play button, also on mobile. Muted is set as
+     a property too, because some browsers only honour the attribute
+     for autoplay when it is also set in script. They play even when
+     the phone asks for reduced motion: a still poster is exactly
+     the bug reported. */
+  var video = document.getElementById('workoutVideo');
+  var laptopVideo = document.getElementById('laptopVideo');
+  var videos = [video, laptopVideo].filter(Boolean);
+  var bar = document.getElementById('progressBar');
+
+  function homeVisible(){
+    return !document.hidden && !document.getElementById('screenHome').hidden;
+  }
+  function tryPlay(v){
+    if (!homeVisible()) return;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.volume = 0;
+    if (v.ended){ try { v.currentTime = 0; } catch (e) {} }
+    var p = v.play();
+    if (p && p.catch) p.catch(function(){});
+  }
+  function playVideo(){
+    videos.forEach(tryPlay);
+  }
+  videos.forEach(function(v){
+    v.muted = true;
+    v.defaultMuted = true;
+    v.volume = 0;
+    v.loop = true;
+    v.autoplay = true;
+    v.playsInline = true;
+    v.setAttribute('webkit-playsinline', '');
+    v.setAttribute('playsinline', '');
+    /* The poster is the video's own first frame: it fills the
+       screen from the first moment and the playing video takes
+       over seamlessly — never an empty phone or laptop. */
+    if ('disableRemotePlayback' in v) v.disableRemotePlayback = true;
+  });
+  video.addEventListener('timeupdate', function(){
+    if (video.duration) bar.style.width = (video.currentTime / video.duration * 100) + '%';
+  });
+
+  /* When this page is exported to a single file, the videos are
+     embedded as data: URIs (with a generic octet-stream type).
+     Desktop Chrome sniffs and plays that, but mobile browsers
+     refuse and leave a still image. Convert an embedded copy to a
+     proper video/mp4 Blob URL, which phones do autoplay muted
+     inline. */
+  videos.forEach(function(v){
+    var src = v.getAttribute('src') || '';
+    if (src.indexOf('data:') !== 0) return;
+    try {
+      var comma = src.indexOf(',');
+      var b64 = src.slice(comma + 1);
+      var bin = atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
+      v.src = blobUrl;
+      v.load();
+    } catch (e) { /* keep the embedded src as a last resort */ }
+  });
+
+  /* Keep both videos in video mode at all times, on a real phone
+     too: retry as soon as data arrives, whenever one pauses or
+     stalls unexpectedly, when it scrolls into view, when the tab
+     comes back, on any touch/scroll, and on a slow watchdog — so
+     a blocked or interrupted autoplay never leaves a still frame.
+     No play button, no tap on the video itself, endless loop. */
+  videos.forEach(function(v){
+    var reloads = 0;
+    var lastRetry = 0;
+    function retry(){
+      var now = Date.now();
+      if (now - lastRetry < 350) return;
+      lastRetry = now;
+      if (homeVisible() && (v.paused || v.ended)) tryPlay(v);
+    }
+    ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough',
+     'pause', 'stalled', 'waiting', 'suspend', 'ended'].forEach(function(ev){
+      v.addEventListener(ev, retry);
+    });
+    v.addEventListener('error', function(){
+      if (reloads < 2 && homeVisible()){
+        reloads++;
+        v.load();
+        setTimeout(function(){ tryPlay(v); }, 300);
+      }
+    }, true);
+    if (window.IntersectionObserver){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if (en.isIntersecting) retry(); });
+      }, { threshold: 0.05 }).observe(v);
+    }
+  });
+  document.addEventListener('visibilitychange', function(){
+    if (homeVisible()) playVideo();
+  });
+  window.addEventListener('pageshow', function(){
+    if (homeVisible()) playVideo();
+  });
+  window.addEventListener('focus', function(){
+    if (homeVisible()) playVideo();
+  });
+  window.addEventListener('orientationchange', function(){
+    setTimeout(function(){ if (homeVisible()) playVideo(); }, 250);
+  });
+  /* If the phone blocked autoplay (data saver / low power), the
+     first touch, click, key or scroll anywhere starts them. */
+  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function(ev){
+    document.addEventListener(ev, function(){
+      if (homeVisible() && videos.some(function(v){ return v.paused; })) playVideo();
+    }, { passive: true });
+  });
+  window.addEventListener('scroll', function(){
+    if (homeVisible() && videos.some(function(v){ return v.paused; })) playVideo();
+  }, { passive: true });
+  /* Watchdog: while the home screen is showing, a paused video is
+     restarted within a couple of seconds, whatever paused it. */
+  setInterval(function(){
+    if (homeVisible() && videos.some(function(v){ return v.paused || v.ended; })) playVideo();
+  }, 2000);
+
+  playVideo();
+
+  var quizPreloaded = false;
+  function preloadQuizImages(){
+    if (quizPreloaded) return;
+    quizPreloaded = true;
+    ['woman-18-29','woman-30-39','woman-40-49','woman-50plus',
+     'man-18-29','man-30-39','man-40-49','man-50plus'].forEach(function(name){
+      var im = new Image();
+      im.fetchPriority = 'low';
+      im.src = 'assets/' + name + '.jpg';
+    });
+  }
+  function scheduleQuizPreload(){
+    if (window.requestIdleCallback) requestIdleCallback(preloadQuizImages, { timeout: 3000 });
+    else setTimeout(preloadQuizImages, 600);
+  }
+  if (document.readyState === 'complete') scheduleQuizPreload();
+  else window.addEventListener('load', scheduleQuizPreload);
+  setTimeout(scheduleQuizPreload, 3500); /* even if load is slow */
+
+  renderProof();
+  syncAgeImages();
+})();
+</script>
+</body>
+</html>
