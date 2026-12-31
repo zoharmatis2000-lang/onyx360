@@ -1022,6 +1022,11 @@ main{background:transparent;}
     .hero::after{display:none!important}
     .hero-copy::before{background:none!important}
   </style>
+  <style>
+    /* Hero headline above the CTA (Change 10): one line, responsive, white */
+    .hero-copy .hero-headline{color:#fff;white-space:nowrap;font-weight:800;letter-spacing:0;margin:12px 0 0;font-size:clamp(11px,3.4vw,38px)}
+    html[lang="en"] .hero-copy .hero-headline{font-size:clamp(9px,2.7vw,30px)}
+  </style>
 </head>
 <body>
 
@@ -1047,7 +1052,8 @@ main{background:transparent;}
 <section class="hero">
 
   <div class="hero-copy">
-        <h1 class="hero-logo"><img src="assets/onyx360-logo-main.png" alt="ONYX360 — BUILD TO GO BEYOND"></h1>
+        <div class="hero-logo"><img src="assets/onyx360-logo-main.png" alt="ONYX360 — BUILD TO GO BEYOND"></div>
+        <h1 class="hero-headline" data-i18n="heroHeadline">לא עוד תוכנית אימון גנרית, שיטת אימון שמתפתחת יחד איתך</h1>
   </div>
 
   <button type="button" class="cta hero-cta" id="startBtn" data-i18n="startCta">אני רוצה תוכנית אימונים מסודרת</button>
@@ -1280,6 +1286,8 @@ main{background:transparent;}
       ctaBandTitle: 'מוכנים להתחיל?',
       ctaBandBtn: 'אני רוצה למצוא את התוכנית שלי',
       slogan: 'BUILD TO GO BEYOND',
+      heroHeadline: 'Not another generic workout program, a training method that evolves with you',
+      heroHeadline: 'לא עוד תוכנית אימון גנרית, שיטת אימון שמתפתחת יחד איתך',
       tagline: 'לא רק אומרים לך מה לעשות. מתאמנים איתך, מהחזרה הראשונה ועד האחרונה.',
       mainHead: 'לא עוד תוכנית אימון גנרית, אלא <span class="accent">שיטת אימון</span> שמתפתחת יחד איתך',
       methodTitle: 'השיטה של ONYX360',
