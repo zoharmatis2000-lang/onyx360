@@ -1006,16 +1006,20 @@ main{background:radial-gradient(900px 480px at 85% -60px, rgba(196,164,107,.10),
 .laptop-ui .ui-row span{overflow-wrap:break-word;}
 .phone-ui{padding-inline:12px;}
 </style>
+  <style>
+    /* New full logo (Change 5): header + hero */
+    .brand-logo{height:42px;width:auto;display:block}
+    .hero-logo{margin:0 0 6px}
+    .hero-logo img{width:min(560px,88vw);height:auto;display:block;margin:0 auto}
+    @media (max-width:640px){.brand-logo{height:29px}}
+  </style>
 </head>
 <body>
 
 <header class="site-header">
   <div class="header-inner">
     <div class="brand">
-      <span class="brand-mark"><img src="assets/onyx360-symbol-ring-white-gold.jpg" alt="ONYX360" style="width:48px;height:48px;border-radius:50%;object-fit:cover;display:block;"></span>
-      <span class="brand-text">
-        <span class="brand-name" data-i18n="brandName">ONYX360</span>
-      </span>
+      <img class="brand-logo" src="assets/onyx360-logo-main.jpg" alt="ONYX360 — BUILD TO GO BEYOND">
     </div>
     <div class="header-actions">
       <div class="lang-toggle" role="group" aria-label="שפה / Language">
@@ -1035,8 +1039,7 @@ main{background:radial-gradient(900px 480px at 85% -60px, rgba(196,164,107,.10),
   <div class="hero-bg" aria-hidden="true"></div>
 
   <div class="hero-copy">
-        <h1 data-i18n="title">ONYX<span class="accent">360</span></h1>
-        <p class="hero-slogan" data-i18n="slogan">BUILD TO GO BEYOND</p>
+        <h1 class="hero-logo"><img src="assets/onyx360-logo-main.jpg" alt="ONYX360 — BUILD TO GO BEYOND"></h1>
   </div>
 
   <button type="button" class="cta hero-cta" id="startBtn" data-i18n="startCta">אני רוצה תוכנית אימונים מסודרת</button>
