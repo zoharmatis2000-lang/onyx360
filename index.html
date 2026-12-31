@@ -995,7 +995,7 @@
 </style>
 <style>
 body{background:#050505;}
-main{background:radial-gradient(900px 480px at 85% -60px, rgba(196,164,107,.10), transparent 60%),radial-gradient(720px 460px at 6% 34%, rgba(196,164,107,.06), transparent 60%),#050505;}
+main{background:transparent;}
 .hero{min-height:0!important;height:auto!important;padding-top:20px;padding-bottom:4px;}
 .brand-mark{width:50px!important;height:50px!important;}
 .brand-name{font-size:clamp(18px,2.4vw,23px)!important;}
@@ -1017,6 +1017,12 @@ main{background:radial-gradient(900px 480px at 85% -60px, rgba(196,164,107,.10),
     /* Sticky header always (Change 6, standing rule by Zohar) */
     html{overflow-x:clip}
     .site-header{position:sticky!important;top:0;z-index:1000}
+  </style>
+  <style>
+    /* Gym background for the whole site (Change 7) */
+    body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+      background:linear-gradient(rgba(5,5,5,.85),rgba(5,5,5,.90)),url("assets/gym-bg.jpg") center center/cover no-repeat #050505;}
+    main{position:relative;z-index:1}
   </style>
 </head>
 <body>
