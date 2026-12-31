@@ -16,7 +16,7 @@
 <link rel="preload" as="video" href="assets/7cca856735.mp4" type="video/mp4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#050505; --panel:#0d0d0f; --line:#2a2a2e;
@@ -1026,6 +1026,15 @@ main{background:transparent;}
     /* Hero headline above the CTA (Change 10): one line, responsive, white */
     .hero-copy .hero-headline{color:#fff;white-space:nowrap;font-weight:800;letter-spacing:0;margin:12px 0 0;font-size:clamp(11px,3.4vw,38px)}
     html[lang="en"] .hero-copy .hero-headline{font-size:clamp(9px,2.7vw,30px)}
+  </style>
+  <style>
+    /* Open Sans for Hebrew + hero logo centered + smaller headline (Change 11) */
+    body{font-family:"Open Sans","Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+    html[lang="he"] body{font-family:"Open Sans","Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+    .hero-copy{width:100%}
+    .hero-logo{display:flex;justify-content:center}
+    .hero-copy .hero-headline{font-size:clamp(12.5px,3.3vw,26px)}
+    html[lang="en"] .hero-copy .hero-headline{font-size:clamp(10px,2.6vw,20px)}
   </style>
 </head>
 <body>
