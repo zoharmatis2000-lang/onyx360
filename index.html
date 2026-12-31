@@ -37,7 +37,7 @@
   html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
   body{
     font-family:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-    min-height:100svh; overflow-x:hidden;
+    min-height:100svh; overflow-x:clip;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   html[lang="en"] body{font-family:"Heebo",system-ui,sans-serif}
@@ -1012,6 +1012,11 @@ main{background:radial-gradient(900px 480px at 85% -60px, rgba(196,164,107,.10),
     .hero-logo{margin:0 0 6px}
     .hero-logo img{width:min(560px,88vw);height:auto;display:block;margin:0 auto}
     @media (max-width:640px){.brand-logo{height:29px}}
+  </style>
+  <style>
+    /* Sticky header always (Change 6, standing rule by Zohar) */
+    html{overflow-x:clip}
+    .site-header{position:sticky!important;top:0;z-index:1000}
   </style>
 </head>
 <body>
