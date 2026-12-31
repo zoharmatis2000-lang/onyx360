@@ -10,7 +10,6 @@
 <!-- First paint, all together: background, both video posters and the
      book cover load first at high priority, then the two videos, so
      nothing appears empty or pops in late. -->
-<link rel="preload" as="image" href="assets/6ec06fa494.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="assets/e506dd64d7.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="assets/ec3b772335.jpg" fetchpriority="high">
 <link rel="preload" as="video" href="assets/12d15bd0c2.mp4" type="video/mp4">
@@ -133,13 +132,6 @@
   .hero-cta{
     position:relative; z-index:3; flex:0 0 auto; margin-top:clamp(16px,2.6svh,26px);
     /* size: the shared main-button rule above */
-  }
-  .hero-bg{
-    position:absolute; inset:-40px; z-index:-3;
-    /* Pre-blurred, brighter and richer colours baked into the file
-       itself, so the background paints instantly — a CSS blur over
-       the whole hero was delaying first paint, mainly on mobile. */
-    background:url("assets/6ec06fa494.jpg") center 32%/cover no-repeat;
   }
   .hero::before{ /* light veil + red glow washing over the devices */
     content:""; position:absolute; inset:0; z-index:-2;
@@ -722,7 +714,7 @@
          laptop and phone get the room. */
       padding:22px 15px 28px;
     }
-    .hero-bg{filter:brightness(1.08)} /* a touch brighter on phones; blur is baked in */
+    
     .hero::before{
       background:
         radial-gradient(ellipse 84% 46% at 50% 70%, rgba(217,188,130,.32), transparent 72%),
@@ -1024,6 +1016,12 @@ main{background:transparent;}
       background:linear-gradient(rgba(5,5,5,.85),rgba(5,5,5,.90)),url("assets/gym-bg.jpg") center center/cover no-repeat #050505;}
     main{position:relative;z-index:1}
   </style>
+  <style>
+    /* Clean uniform gym background at the top (Change 8): old hero photo, gold glows and text scrim removed */
+    .hero::before{background:none!important}
+    .hero::after{display:none!important}
+    .hero-copy::before{background:none!important}
+  </style>
 </head>
 <body>
 
@@ -1047,7 +1045,6 @@ main{background:transparent;}
      whoever scrolls. One screen, so the funnel hides both together. -->
 <div class="screen" id="screenHome">
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true"></div>
 
   <div class="hero-copy">
         <h1 class="hero-logo"><img src="assets/onyx360-logo-main.jpg" alt="ONYX360 — BUILD TO GO BEYOND"></h1>
