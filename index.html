@@ -1033,7 +1033,7 @@ main{background:transparent;}
     html[lang="he"] body{font-family:"Open Sans","Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
     .hero-copy{width:100%}
     .hero-logo{display:flex;justify-content:center;width:100%}main{left:calc((100vw - 100%) / 2)}main{max-width:1280px;margin-inline:auto;padding-inline:10px}.header-inner{max-width:1280px;padding-inline:32px}.hero-logo{max-width:none;margin:0 auto 30px}
-    .hero-copy .hero-headline{font-size:50px;font-weight:500}.hero-copy .hero-headline .hl-gold{color:#C4A46B}.hero-copy .hero-sub{color:#fff;font-size:36px;font-weight:600;margin:14px 0 0}.hero-cta{margin-top:21px}#screenHome .method{margin-top:24px}.devices-bottom .stage{height:560px;flex:none;margin-top:0}.devices-bottom .phone{height:560px}.devices-bottom .laptop{width:640px}.header-actions{margin-inline-start:auto}.site-header{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}.site-header::after{display:none}.hero-copy .hero-headline{position:relative}.hero-copy .hero-headline::after{content:"";position:absolute;inset-inline:0;bottom:-8px;height:2px;background:linear-gradient(90deg,transparent,var(--red) 18%,var(--red-bright) 50%,var(--red) 82%,transparent)}
+    .hero-copy .hero-headline{font-size:50px;font-weight:500}.hero-copy .hero-headline .hl-gold{color:#C4A46B}.hero-copy .hero-sub{color:#fff;font-size:36px;font-weight:600;margin:14px 0 0}.hero-cta{margin-top:21px}#screenHome .method{margin-top:24px}.hero .stage{height:560px;flex:none;margin-top:26px}.hero .phone{height:560px}.hero .laptop{width:640px}.header-actions{margin-inline-start:auto}.site-header{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}.site-header::after{display:none}.hero-copy .hero-headline{position:relative}.hero-copy .hero-headline::after{content:"";position:absolute;inset-inline:0;bottom:-8px;height:2px;background:linear-gradient(90deg,transparent,var(--red) 18%,var(--red-bright) 50%,var(--red) 82%,transparent)}
     html[lang="en"] .hero-copy .hero-headline{font-size:clamp(10px,2.6vw,20px)}
   </style>
 </head>
@@ -1066,6 +1066,49 @@ main{background:transparent;}
   </div>
 
   <button type="button" class="cta hero-cta" id="startBtn" data-i18n="startCta">אני רוצה תוכנית אימונים מסודרת</button>
+  <div class="stage" aria-label="הדמיית המוצר: לפטופ וטלפון עם סרטוני אימון">
+    <div class="device phone-wrap">
+      <div class="phone">
+        <div class="phone-screen" id="phoneScreen"
+             aria-label="סרטון אימון מתנגן בלופ">
+          <video id="workoutVideo" src="assets/12d15bd0c2.mp4" poster="assets/e506dd64d7.jpg"
+                 autoplay muted loop playsinline webkit-playsinline preload="auto"
+                 disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"></video>
+          <span class="phone-notch" aria-hidden="true"></span>
+          <div class="phone-ui" aria-hidden="true">
+            <span class="live"><i></i><span data-i18n="live">סרטון אימון</span></span>
+            <div class="p-title" data-i18n="phoneTitle">אימון מהטלפון</div>
+            <div class="p-sub" data-i18n="phoneSub">צופים ומתאמנים יחד</div>
+            <div class="phone-progress"><i id="progressBar"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="device laptop-wrap">
+      <div class="laptop">
+        <div class="laptop-lid">
+        <div class="laptop-screen">
+          <video id="laptopVideo" src="assets/7cca856735.mp4" poster="assets/ec3b772335.jpg"
+                 autoplay muted loop playsinline webkit-playsinline preload="auto"
+                 disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"
+                 aria-label="סרטון אימון מתח מתנגן במסך הלפטופ"></video>
+          <div class="laptop-ui">
+            <div class="ui-title" data-i18n="laptopTitle">תוכנית <span class="accent">האימונים</span></div>
+            <div class="ui-row"><span class="num">01</span><span data-i18n="row1">אימון כוח</span><span class="bar"><i style="width:82%"></i></span></div>
+            <div class="ui-row"><span class="num">02</span><span data-i18n="row2">אימון רגליים</span><span class="bar"><i style="width:64%"></i></span></div>
+            <div class="ui-row"><span class="num">03</span><span data-i18n="row3">אימון גב</span><span class="bar"><i style="width:45%"></i></span></div>
+          </div>
+        </div>
+        </div>
+        <div class="laptop-base" aria-hidden="true">
+          <span class="laptop-keys"></span>
+          <span class="laptop-trackpad"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+      </section>
 
 </section>
       <section class="method" style="background:transparent;color:#FFFFFF;padding:22px 22px 26px;">
@@ -1113,50 +1156,7 @@ main{background:transparent;}
         <h2 style="margin:0 0 8px;font-size:24px;font-weight:900;direction:ltr;">ONYX TRAIN WITH YOU</h2>
         <p style="margin:0 auto;max-width:560px;font-size:15.5px;line-height:1.6;color:#F3F3F0;" data-i18n="trainText">אימון מונחה מלא: דמות מאמן מבצעת איתך את האימון, בקצב שלך.</p>
       </section>
-      <section class="devices-bottom" style="padding:26px 22px 36px;">
-  <div class="stage" aria-label="הדמיית המוצר: לפטופ וטלפון עם סרטוני אימון">
-    <div class="device phone-wrap">
-      <div class="phone">
-        <div class="phone-screen" id="phoneScreen"
-             aria-label="סרטון אימון מתנגן בלופ">
-          <video id="workoutVideo" src="assets/12d15bd0c2.mp4" poster="assets/e506dd64d7.jpg"
-                 autoplay muted loop playsinline webkit-playsinline preload="auto"
-                 disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"></video>
-          <span class="phone-notch" aria-hidden="true"></span>
-          <div class="phone-ui" aria-hidden="true">
-            <span class="live"><i></i><span data-i18n="live">סרטון אימון</span></span>
-            <div class="p-title" data-i18n="phoneTitle">אימון מהטלפון</div>
-            <div class="p-sub" data-i18n="phoneSub">צופים ומתאמנים יחד</div>
-            <div class="phone-progress"><i id="progressBar"></i></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="device laptop-wrap">
-      <div class="laptop">
-        <div class="laptop-lid">
-        <div class="laptop-screen">
-          <video id="laptopVideo" src="assets/7cca856735.mp4" poster="assets/ec3b772335.jpg"
-                 autoplay muted loop playsinline webkit-playsinline preload="auto"
-                 disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"
-                 aria-label="סרטון אימון מתח מתנגן במסך הלפטופ"></video>
-          <div class="laptop-ui">
-            <div class="ui-title" data-i18n="laptopTitle">תוכנית <span class="accent">האימונים</span></div>
-            <div class="ui-row"><span class="num">01</span><span data-i18n="row1">אימון כוח</span><span class="bar"><i style="width:82%"></i></span></div>
-            <div class="ui-row"><span class="num">02</span><span data-i18n="row2">אימון רגליים</span><span class="bar"><i style="width:64%"></i></span></div>
-            <div class="ui-row"><span class="num">03</span><span data-i18n="row3">אימון גב</span><span class="bar"><i style="width:45%"></i></span></div>
-          </div>
-        </div>
-        </div>
-        <div class="laptop-base" aria-hidden="true">
-          <span class="laptop-keys"></span>
-          <span class="laptop-trackpad"></span>
-        </div>
-      </div>
-    </div>
-  </div>
-      </section>
+      
 </div>
 
 <!-- Step 1: woman / man -->
