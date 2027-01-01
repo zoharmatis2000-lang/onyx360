@@ -992,7 +992,7 @@ main{background:transparent;}
 .brand-mark{width:50px!important;height:50px!important;}
 .brand-name{font-size:clamp(18px,2.4vw,23px)!important;}
 .method,.flextime,.trainwith{background:transparent!important;}
-.laptop-ui{flex:1 1 auto;min-width:0;padding:10px 12px;}
+.laptop-ui{flex:1 1 auto;min-width:0;padding:2px 12px 10px;}
 .laptop-ui .ui-title{white-space:normal!important;}
 .laptop-ui .ui-row{min-width:0;}
 .laptop-ui .ui-row span{overflow-wrap:break-word;}
@@ -1076,9 +1076,8 @@ main{background:transparent;}
                  disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"></video>
           <span class="phone-notch" aria-hidden="true"></span>
           <div class="phone-ui" aria-hidden="true">
-            <span class="live"><i></i><span data-i18n="live">סרטון אימון</span></span>
-            <div class="p-title" data-i18n="phoneTitle">אימון מהטלפון</div>
-            <div class="p-sub" data-i18n="phoneSub">צופים ומתאמנים יחד</div>
+            <div class="p-title" data-i18n="phoneTitle"><span style="font-family:Oswald,sans-serif;font-weight:600;letter-spacing:.06em;">ONYX<span class="accent">360</span></span></div>
+            <div class="p-sub" data-i18n="phoneSub">מאמן שעושה איתך את האימון</div>
             <div class="phone-progress"><i id="progressBar"></i></div>
           </div>
         </div>
@@ -1094,10 +1093,8 @@ main{background:transparent;}
                  disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"
                  aria-label="סרטון אימון מתח מתנגן במסך הלפטופ"></video>
           <div class="laptop-ui">
-            <div class="ui-title" data-i18n="laptopTitle">תוכנית <span class="accent">האימונים</span></div>
-            <div class="ui-row"><span class="num">01</span><span data-i18n="row1">אימון כוח</span><span class="bar"><i style="width:82%"></i></span></div>
-            <div class="ui-row"><span class="num">02</span><span data-i18n="row2">אימון רגליים</span><span class="bar"><i style="width:64%"></i></span></div>
-            <div class="ui-row"><span class="num">03</span><span data-i18n="row3">אימון גב</span><span class="bar"><i style="width:45%"></i></span></div>
+            <div class="ui-title" data-i18n="laptopTitle"><span style="font-family:Oswald,sans-serif;font-weight:600;letter-spacing:.05em;">ONYX<span class="accent">360</span></span><span style="display:block;font-size:8.5px;letter-spacing:.22em;font-weight:600;color:#EDEDED;margin-top:2px;">BUILD TO GO BEYOND</span></div>
+            <div style="text-align:center;margin-top:6px;"><img src="assets/onyx360-method-ring.png" alt="ONYX360 METHOD" style="width:215px;max-width:64%;height:auto;"></div>
           </div>
         </div>
         </div>
@@ -1118,7 +1115,7 @@ main{background:transparent;}
             <p style="margin:0 0 10px;white-space:nowrap;"><span style="color:#C4A46B;font-weight:900;">✓</span> <b data-i18n="m1t">אבחון אישי</b>: <span data-i18n="m1x">עונים על שאלון אבחון, והתוכנית נבנית בדיוק בשבילך</span></p>
             <p style="margin:0 0 10px;white-space:nowrap;"><span style="color:#C4A46B;font-weight:900;">✓</span> <b data-i18n="m2t">תכנון</b>: <span data-i18n="m2x">האימונים נבנים בהתאם לצרכים האישיים שלך: זמן, מקום, ציוד...</span></p>
             <p style="margin:0 0 10px;white-space:nowrap;"><span style="color:#C4A46B;font-weight:900;">✓</span> <b data-i18n="m3t">אימון</b>: <span data-i18n="m3x">מתאמנים איתך מהחזרה הראשונה עד האחרונה.</span></p>
-            <p style="margin:0 0 10px;white-space:nowrap;"><span style="color:#C4A46B;font-weight:900;">✓</span> <b data-i18n="m4t">מעקב</b>: <span data-i18n="m4x">מערכת Ai שלומדת אותך בהתאם לרמת הביצועים שלך.</span></p>
+            <p style="margin:0 0 10px;white-space:nowrap;"><span style="color:#C4A46B;font-weight:900;">✓</span> <b data-i18n="m4t">מעקב</b>: <span data-i18n="m4x">מערכת AI שלומדת אותך בהתאם לרמת הביצועים שלך.</span></p>
             <p style="margin:0 0 10px;white-space:nowrap;"><span style="color:#C4A46B;font-weight:900;">✓</span> <b data-i18n="m5t">התאמה</b>: <span data-i18n="m5x">תוכנית משתנה ומתעדכנת בהתאם לביצועים שלך</span></p>
             <p style="margin:0;white-space:nowrap;"><span style="color:#C4A46B;font-weight:900;">✓</span> <b data-i18n="m6t">התקדמות</b>: <span data-i18n="m6x">רואים את ההתקדמות שלך מול העיניים.</span></p>
           </div>
@@ -1303,7 +1300,7 @@ main{background:transparent;}
       m1t: 'אבחון אישי', m1x: 'עונים על שאלון אבחון, והתוכנית נבנית בדיוק בשבילך',
       m2t: 'תכנון', m2x: 'האימונים נבנים בהתאם לצרכים האישיים שלך: זמן, מקום, ציוד...',
       m3t: 'אימון', m3x: 'מתאמנים איתך מהחזרה הראשונה עד האחרונה.',
-      m4t: 'מעקב', m4x: 'מערכת Ai שלומדת אותך בהתאם לרמת הביצועים שלך.',
+      m4t: 'מעקב', m4x: 'מערכת AI שלומדת אותך בהתאם לרמת הביצועים שלך.',
       m5t: 'התאמה', m5x: 'תוכנית משתנה ומתעדכנת בהתאם לביצועים שלך',
       m6t: 'התקדמות', m6x: 'רואים את ההתקדמות שלך מול העיניים.',
       flexQ: 'כמה זמן יש לך היום?', min: 'דקות',
@@ -1319,9 +1316,9 @@ main{background:transparent;}
       bookSpine: 'המדריך המלא · בניית שריר',
       bookFoot: 'תוכנית אימונים מלאה',
       live: 'סרטון אימון',
-      phoneTitle: 'אימון מהטלפון',
-      phoneSub: 'צופים ומתאמנים יחד',
-      laptopTitle: 'תוכנית <span class="accent">האימונים</span>',
+      phoneTitle: '<span style="font-family:Oswald,sans-serif;font-weight:600;letter-spacing:.06em;">ONYX<span class="accent">360</span></span>',
+      phoneSub: 'מאמן שעושה איתך את האימון',
+      laptopTitle: '<span style="font-family:Oswald,sans-serif;font-weight:600;letter-spacing:.05em;">ONYX<span class="accent">360</span></span><span style="display:block;font-size:8.5px;letter-spacing:.22em;font-weight:600;color:#EDEDED;margin-top:2px;">BUILD TO GO BEYOND</span>',
       row1: 'אימון כוח', row2: 'אימון רגליים', row3: 'אימון גב',
       docTitle: 'ONYX360 | BUILD TO GO BEYOND',
       videoLabel: 'סרטון אימון מתנגן בלופ',
@@ -1366,9 +1363,9 @@ main{background:transparent;}
       bookSpine: 'THE COMPLETE GUIDE · BUILDING MUSCLE',
       bookFoot: 'Full workout plan',
       live: 'WORKOUT VIDEO',
-      phoneTitle: 'Train from your phone',
-      phoneSub: 'Watch and train along',
-      laptopTitle: 'Workout <span class="accent">Plan</span>',
+      phoneTitle: '<span style="font-family:Oswald,sans-serif;font-weight:600;letter-spacing:.06em;">ONYX<span class="accent">360</span></span>',
+      phoneSub: 'A trainer who does the workout with you',
+      laptopTitle: '<span style="font-family:Oswald,sans-serif;font-weight:600;letter-spacing:.05em;">ONYX<span class="accent">360</span></span><span style="display:block;font-size:8.5px;letter-spacing:.22em;font-weight:600;color:#EDEDED;margin-top:2px;">BUILD TO GO BEYOND</span>',
       row1: 'Strength', row2: 'Legs', row3: 'Back',
       docTitle: 'ONYX360 | BUILD TO GO BEYOND',
       videoLabel: 'Workout video playing on a loop',
