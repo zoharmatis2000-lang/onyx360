@@ -1129,12 +1129,8 @@ main{background:transparent;}
 <!-- Trust section: who the coach is, big numbers, certificates.
      Name, numbers and certificate frames are temporary placeholders
      the client will replace with the real ones. -->
-<section class="trust" id="trustSection" style="background:transparent;color:#FFFFFF;padding:30px 22px;text-align:center;">
-        <h2 style="margin:0 0 14px;font-size:24px;font-weight:900;" data-i18n="ctaBandTitle">מוכנים להתחיל?</h2>
-        <button type="button" class="cta" id="trustCta" data-i18n="ctaBandBtn">אני רוצה למצוא את התוכנית שלי</button>
-      </section>
       <section class="flextime" style="background:transparent;color:#FFFFFF;padding:30px 22px;">
-        <h2 style="margin:0 0 4px;font-size:24px;font-weight:900;text-align:center;direction:ltr;">ONYX FLEX TIME</h2>
+        <h2 style="margin:0 0 4px;font-size:24px;font-weight:900;text-align:center;direction:ltr;">ONYX FLEX</h2>
         <p style="margin:0 0 16px;text-align:center;font-size:15.5px;" data-i18n="flexQ">כמה זמן יש לך היום?</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;max-width:880px;margin:0 auto;">
           <div style="flex:1 1 150px;background:#000000;color:#FFFFFF;border:2px solid #C4A46B;border-radius:12px;padding:16px;text-align:center;">
@@ -1511,7 +1507,6 @@ main{background:transparent;}
   }
 
   document.getElementById('startBtn').addEventListener('click', function(){ showScreen('screenGender'); });
-  document.getElementById('trustCta').addEventListener('click', function(){ showScreen('screenGender'); });
   document.getElementById('proofContinue').addEventListener('click', function(){ showScreen('screenGoal'); });
 
   var backBtns = document.querySelectorAll('[data-back]');
